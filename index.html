@@ -1,0 +1,2434 @@
+<!DOCTYPE html> 
+<html lang="id"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"> 
+<title>Simulasi Pembungkusan Alat Praktikum Mikrobiologi</title> 
+
+<style> 
+/* ========================================================= 
+    DASAR 
+========================================================= */ 
+*{ 
+    box-sizing:border-box; 
+    user-select:none; 
+} 
+
+:root{ 
+    --paper:#d9b886; 
+    --paper-fold:#c9a672; 
+    --paper-tip:#b89460; 
+    --paper-dark:#9a6b35; 
+    --paper-solid:#cfa978; 
+    --paper-shadow:rgba(70,45,20,.40); 
+
+    --wood:#b88651; 
+    --wood-light:#d9ab75; 
+    --cotton:#fbfbfb; 
+
+    --green:#54b889; 
+    --green-dark:#28785a; 
+
+    --text:#34271d; 
+    --muted:#806c57; 
+} 
+
+html, 
+body{ 
+    margin:0; 
+    min-height:100%; 
+} 
+
+body{ 
+    font-family:Arial,Helvetica,sans-serif; 
+    background: 
+        radial-gradient( 
+            circle at 50% 0%, 
+            #fff8eb 0%, 
+            transparent 45% 
+        ), 
+        linear-gradient( 
+            #eadfce, 
+            #d4c0a3 
+        ); 
+    color:var(--text); 
+} 
+
+/* ========================================================= 
+    HEADER & LAYOUT 
+========================================================= */ 
+
+.header{ 
+    text-align:center; 
+    padding:16px 15px 10px; 
+} 
+
+.header h1{ 
+    margin:0; 
+    font-size:20px; 
+    letter-spacing:1px; 
+} 
+
+.page{ 
+    width:min(1420px,96vw); 
+    margin:auto; 
+    display:grid; 
+    grid-template-columns: 
+        250px 
+        minmax(600px,1fr) 
+        220px; 
+    gap:14px; 
+    padding-bottom:30px; 
+} 
+
+.storage-panel, 
+.procedure-panel{ 
+    background:rgba(255,250,240,.9); 
+    border:1px solid #c9b99f; 
+    border-radius:14px; 
+    box-shadow: 
+        0 8px 25px rgba(72,48,25,.13); 
+    padding:14px; 
+} 
+
+.panel-title{ 
+    text-align:center; 
+    font-size:11px; 
+    font-weight:bold; 
+    letter-spacing:1px; 
+    margin-bottom:10px; 
+} 
+
+/* ========================================================= 
+    PENYIMPANAN 
+========================================================= */ 
+
+.storage-area{ 
+    display:flex; 
+    flex-direction:column; 
+    gap:12px; 
+} 
+
+.basket{ 
+    position:relative; 
+    width:100%; 
+    height:185px; 
+    border-radius:12px; 
+    background: 
+        radial-gradient( 
+            circle, 
+            #79be84 0 3px, 
+            transparent 4px 
+        ) 0 0/17px 17px, 
+        linear-gradient( 
+            145deg, 
+            #6ab476, 
+            #4d9560 
+        ); 
+    border:4px solid #367149; 
+    box-shadow: 
+        inset 0 0 12px rgba(0,0,0,.16), 
+        0 6px 10px rgba(65,43,26,.14); 
+    overflow:hidden; 
+} 
+
+.basket:before{ 
+    content:""; 
+    position:absolute; 
+    left:10px; 
+    right:10px; 
+    top:10px; 
+    height:22px; 
+    border-radius:6px; 
+    background:rgba(255,255,255,.10); 
+    border:2px solid rgba(255,255,255,.14); 
+} 
+
+.basket-label{ 
+    position:absolute; 
+    top:38px; 
+    left:50%; 
+    transform:translateX(-50%); 
+    background:rgba(32,76,43,.78); 
+    color:#f3fff5; 
+    padding:4px 8px; 
+    border-radius:4px; 
+    font-size:8px; 
+    font-weight:bold; 
+    z-index:5; 
+} 
+
+.paper-pieces{ 
+    position:absolute; 
+    left:50%; 
+    bottom:10px; 
+    transform:translateX(-50%); 
+    width:180px; 
+    height:110px; 
+} 
+
+.basket-paper{ 
+    position:absolute; 
+    background: 
+        repeating-linear-gradient( 
+            90deg, 
+            rgba(90,55,22,.08) 0 2px, 
+            transparent 2px 9px 
+        ), 
+        var(--paper); 
+    border:2px solid var(--paper-dark); 
+    box-shadow: 
+        0 4px 6px rgba(70,40,18,.22); 
+    cursor:grab; 
+    touch-action:none; 
+} 
+
+.basket-paper:hover{ 
+    filter:brightness(1.05); 
+} 
+
+.basket-paper.square{ 
+    width:90px; 
+    height:90px; 
+    left:5px; 
+    bottom:5px; 
+    transform:rotate(-5deg); 
+} 
+
+.basket-paper.long{ 
+    width:55px; 
+    height:110px; 
+    right:5px; 
+    bottom:2px; 
+    transform:rotate(5deg); 
+} 
+
+.paper-name{ 
+    position:absolute; 
+    bottom:4px; 
+    left:50%; 
+    transform:translateX(-50%); 
+    background:rgba(255,248,225,.85); 
+    padding:2px 4px; 
+    border-radius:3px; 
+    font-size:6.5px; 
+    font-weight:bold; 
+    white-space:nowrap; 
+} 
+
+.paper-counter{ 
+    position:absolute; 
+    bottom:-14px; 
+    left:50%; 
+    transform:translateX(-50%); 
+    background:rgba(0,0,0,0.6); 
+    color:#fff; 
+    padding:1px 5px; 
+    border-radius:4px; 
+    font-size:7px; 
+    font-weight:bold; 
+    white-space:nowrap; 
+} 
+
+/* ========================================================= 
+    BAKI ALAT 
+========================================================= */ 
+
+.tray{ 
+    position:relative; 
+    width:100%; 
+    height:325px; 
+    border-radius:12px; 
+    background: 
+        linear-gradient( 
+            145deg, 
+            #d1a06a, 
+            #a97042 
+        ); 
+    border:8px solid #88542f; 
+    box-shadow: 
+        inset 0 0 12px rgba(52,28,14,.28), 
+        0 7px 14px rgba(58,36,19,.18); 
+    overflow:hidden; 
+} 
+
+.tray:before{ 
+    content:""; 
+    position:absolute; 
+    inset:8px; 
+    border:2px solid rgba(255,235,201,.28); 
+    border-radius:4px; 
+    pointer-events:none; 
+} 
+
+.tray-label{ 
+    position:absolute; 
+    left:50%; 
+    top:8px; 
+    transform:translateX(-50%); 
+    background:rgba(76,43,23,.72); 
+    color:#fff5e6; 
+    padding:4px 9px; 
+    border-radius:4px; 
+    font-size:8px; 
+    font-weight:bold; 
+    z-index:20; 
+} 
+
+.instrument{ 
+    position:absolute; 
+    cursor:grab; 
+    touch-action:none; 
+} 
+
+/* CAWAN PETRI DI BAKI */ 
+.tray-petri{ 
+    position:absolute; 
+    width:75px; 
+    height:75px; 
+    left:50%; 
+    top:34%; 
+    transform:translate(-50%,-50%); 
+} 
+
+.petri{ 
+    position:absolute; 
+    width:60px; 
+    height:60px; 
+    left:50%; 
+    top:50%; 
+    transform:translate(-50%,-50%); 
+    border-radius:50%; 
+    background: 
+        radial-gradient( 
+            circle at 35% 30%, 
+            rgba(255,255,255,.95), 
+            rgba(218,235,228,.65) 45%, 
+            rgba(150,177,169,.38) 
+        ); 
+    border:3.5px solid rgba(235,247,243,.95); 
+    box-shadow: 
+        inset 0 0 6px rgba(78,105,97,.3), 
+        0 4px 8px rgba(48,29,15,.25); 
+} 
+
+.petri:before{ 
+    content:""; 
+    position:absolute; 
+    inset:5px; 
+    border-radius:50%; 
+    border:2px solid rgba(111,139,130,.55); 
+} 
+
+.petri-lid{ 
+    position:absolute; 
+    inset:-6px; 
+    border-radius:50%; 
+    border:2.5px solid rgba(245,250,247,.92); 
+    background:rgba(255,255,255,.10); 
+} 
+
+.petri-label{ 
+    position:absolute; 
+    left:50%; 
+    bottom:-18px; 
+    transform:translateX(-50%); 
+    white-space:nowrap; 
+    background:rgba(76,43,23,.75); 
+    color:white; 
+    padding:2px 5px; 
+    border-radius:3px; 
+    font-size:6.5px; 
+} 
+
+/* GELAS KIMIA REALISTIS DENGAN MUNCUNG (SPOUT) */ 
+.tray-beaker{ 
+    position:absolute; 
+    width:70px; 
+    height:70px; 
+    left:14px; 
+    top:50px; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    z-index:25; 
+} 
+
+.beaker-container{ 
+    position:relative; 
+    width:52px; 
+    height:62px; 
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(210,230,225,.6) 60%, rgba(140,170,160,.35)); 
+    border:2.5px solid rgba(230,245,240,.95); 
+    border-top: none; 
+    border-radius: 0 0 10px 10px; 
+    box-shadow: inset 0 0 6px rgba(78,105,97,.3), 0 4px 8px rgba(48,29,15,.25); 
+} 
+
+.beaker-container:before{ 
+    content:""; 
+    position:absolute; 
+    top:-5px; 
+    left:-5px; 
+    right:-5px; 
+    height:7px; 
+    border:2.5px solid rgba(230,245,240,.95); 
+    border-radius:5px; 
+    background: rgba(255,255,255,0.3); 
+} 
+
+.beaker-spout{ 
+    position:absolute; 
+    top:-8px; 
+    left:-10px; 
+    width:12px; 
+    height:8px; 
+    background: rgba(230,245,240,0.8); 
+    border-top: 2.5px solid rgba(230,245,240,.95); 
+    border-radius: 8px 0 0 8px; 
+    transform: rotate(-25deg); 
+} 
+
+.beaker-scale{ 
+    position:absolute; 
+    right:6px; 
+    top:14px; 
+    bottom:10px; 
+    width:10px; 
+    border-left:1.5px dashed rgba(40,120,90,0.6); 
+} 
+
+/* TIP PIPET BIRU ACAK DI DALAM GELAS KIMIA */ 
+.beaker-tips{ 
+    position:absolute; 
+    bottom:3px; 
+    left:50%; 
+    transform:translateX(-50%); 
+    width:42px; 
+    height:45px; 
+    pointer-events:none; 
+} 
+
+.blue-tip{ 
+    position: absolute; 
+    width: 6px; 
+    height: 32px; 
+    background: linear-gradient(135deg, #70d6ff, #13b5ea 50%, #0077b6); 
+    clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%); 
+    border-radius: 1px; 
+} 
+.blue-tip:nth-child(1) { bottom: 2px; left: 6px; transform: rotate(-22deg); } 
+.blue-tip:nth-child(2) { bottom: 4px; left: 18px; transform: rotate(12deg); } 
+.blue-tip:nth-child(3) { bottom: 1px; left: 28px; transform: rotate(-8deg); } 
+.blue-tip:nth-child(4) { bottom: 12px; left: 12px; transform: rotate(35deg); } 
+.blue-tip:nth-child(5) { bottom: 10px; left: 24px; transform: rotate(-30deg); } 
+
+/* BENANG KASUR WARNA PUTIH DI BAKI */ 
+.tray-string{ 
+    position:absolute; 
+    width:65px; 
+    height:65px; 
+    right:14px; 
+    top:50px; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    z-index:25; 
+} 
+
+.string-ball{ 
+    width:42px; 
+    height:42px; 
+    background: radial-gradient(circle at 35% 35%, #ffffff, #ececec 60%, #c5c5c5); 
+    border:2px solid #b0b0b0; 
+    border-radius:50%; 
+    position:relative; 
+    box-shadow: 0 3px 6px rgba(0,0,0,.2); 
+    background-image: repeating-linear-gradient(45deg, rgba(200,200,200,0.4) 0, rgba(200,200,200,0.4) 2px, transparent 2px, transparent 6px); 
+} 
+
+.string-tail{ 
+    position:absolute; 
+    bottom:-8px; 
+    right:-10px; 
+    width:22px; 
+    height:14px; 
+    border:2.5px solid #d5d5d5; 
+    border-color: transparent transparent #d5d5d5 transparent; 
+    border-radius: 50%; 
+    transform: rotate(-20deg); 
+} 
+
+/* PIPET UKUR DI BAKI */ 
+.tray-pipette{ 
+    position:absolute; 
+    width:145px; 
+    height:25px; 
+    left:14px; 
+    top:125px; 
+    transform:rotate(-6deg); 
+    display:flex; 
+    align-items:center; 
+    z-index:25; 
+} 
+
+.pipette-glass-vert{ 
+    position:relative; 
+    width:100%; 
+    height:100%; 
+    display:flex; 
+    align-items:center; 
+} 
+
+.pipette-bulb-vert{ 
+    width:18px; 
+    height:14px; 
+    border-radius:50%; 
+    background:linear-gradient(135deg, #ffffff, #c5ded8); 
+    border:1.5px solid #6d8e89; 
+    margin-right:-2px; 
+} 
+
+.pipette-body-vert{ 
+    height:10px; 
+    flex:1; 
+    background:linear-gradient(180deg, #ffffff, #d3e7e3 50%, #abc5c0); 
+    border:1.5px solid #6d8e89; 
+    position:relative; 
+    border-radius:2px; 
+} 
+
+.pipette-marks-vert{ 
+    position:absolute; 
+    inset:2px 8px; 
+    background:repeating-linear-gradient(90deg, #28785a 0 1px, transparent 1px 4px); 
+    opacity:.8; 
+} 
+
+.pipette-tip-vert{ 
+    width:14px; 
+    height:4px; 
+    background:#e5f4f0; 
+    border:1.5px solid #6d8e89; 
+    border-left:none; 
+    border-radius:0 3px 3px 0; 
+} 
+
+/* BATANG PENYEBAR DI BAKI */ 
+.tray-spreader{ 
+    position:absolute; 
+    width:145px; 
+    height:32px; 
+    right:14px; 
+    top:125px; 
+    transform:rotate(4deg); 
+    display:flex; 
+    align-items:center; 
+    z-index:25; 
+} 
+
+.spreader-glass-horiz{ 
+    position:relative; 
+    width:100%; 
+    height:100%; 
+    display:flex; 
+    align-items:center; 
+} 
+
+.spreader-stem-horiz{ 
+    height:6px; 
+    flex:1; 
+    background:linear-gradient(180deg, #ffffff, #d3e7e3 50%, #abc5c0); 
+    border:1.5px solid #6d8e89; 
+    border-radius:3px; 
+} 
+
+.spreader-triangle-horiz{ 
+    width:28px; 
+    height:28px; 
+    position:relative; 
+    margin-right:-2px; 
+    background:linear-gradient(135deg, #ffffff, #c5ded8); 
+    clip-path: polygon(0% 50%, 100% 0%, 100% 100%); 
+    border:1.5px solid #6d8e89; 
+} 
+
+/* BAHAN LIDI & KAPAS TERPISAH DI BAKI */ 
+.tray-materials{ 
+    position:absolute; 
+    bottom:14px; 
+    left:14px; 
+    right:14px; 
+    height:48px; 
+    background:rgba(255,248,235,.5); 
+    border:1px dashed #a97042; 
+    border-radius:8px; 
+    display:flex; 
+    align-items:center; 
+    justify-content:space-around; 
+    z-index:25; 
+} 
+
+.tray-lidi-item{ 
+    width:85px; 
+    height:8px; 
+    background:linear-gradient(90deg, var(--wood), var(--wood-light)); 
+    border:1px solid #8c6035; 
+    border-radius:4px; 
+    cursor:grab; 
+    touch-action:none; 
+} 
+
+.tray-kapas-item{ 
+    width:42px; 
+    height:38px; 
+    background:var(--cotton); 
+    border:1.5px solid #d0d0d0; 
+    border-radius:50%; 
+    box-shadow:0 3px 6px rgba(0,0,0,.15); 
+    cursor:grab; 
+    touch-action:none; 
+} 
+
+/* LIDI KAPAS JADI DI BAKI */ 
+.tray-finished-swab{ 
+    position:absolute; 
+    width:130px; 
+    height:24px; 
+    left:50%; 
+    top:168px; 
+    transform:translateX(-50%) rotate(-3deg); 
+    display:none; 
+    align-items:center; 
+    z-index:28; 
+    cursor:grab; 
+    touch-action:none; 
+} 
+
+/* ========================================================= 
+    BAKI TERBUNGKUS 
+========================================================= */ 
+
+.wrapped-tray{ 
+    position:relative; 
+    width:100%; 
+    height:300px; 
+    border-radius:12px; 
+    background: 
+        linear-gradient( 
+            145deg, 
+            #d1a06a, 
+            #a97042 
+        ); 
+    border:8px solid #88542f; 
+    box-shadow: 
+        inset 0 0 12px rgba(52,28,14,.28), 
+        0 7px 14px rgba(58,36,19,.18); 
+    overflow:hidden; 
+} 
+
+.wrapped-tray:before{ 
+    content:""; 
+    position:absolute; 
+    inset:8px; 
+    border:2px solid rgba(255,235,201,.28); 
+    border-radius:4px; 
+    pointer-events:none; 
+} 
+
+.wrapped-empty{ 
+    position:absolute; 
+    left:50%; 
+    top:55%; 
+    transform:translate(-50%,-50%); 
+    font-size:7.5px; 
+    text-align:center; 
+    color:#ead7bd; 
+    line-height:1.5; 
+} 
+
+.wrapped-item{ 
+    position:absolute; 
+    display:none; 
+} 
+
+.wrapped-petri-folded{ 
+    width:70px; 
+    height:70px; 
+    left:50%; 
+    top:18%; 
+    transform:translate(-50%,-50%); 
+    border-radius:50%; 
+    background: 
+        repeating-linear-gradient(0deg, rgba(90,55,22,.06) 0 2px, transparent 2px 7px), 
+        var(--paper); 
+    border:2.5px solid var(--paper-dark); 
+    box-shadow:0 4px 8px rgba(48,28,14,.25); 
+    z-index:5; 
+} 
+
+/* HASIL AKHIR GELAS KIMIA TERBUNGKUS DI BAKI KANAN (SESUAI FOTO REFERENSI) */ 
+.wrapped-beaker-item{ 
+    width:75px; 
+    height:85px; 
+    left:50%; 
+    top:38%; 
+    transform:translate(-50%,-50%); 
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.85), rgba(210,230,225,.5) 60%, rgba(140,170,160,.25)); 
+    border:2px solid rgba(230,245,240,.9); 
+    border-radius:0 0 10px 10px; 
+    box-shadow:0 3px 6px rgba(48,28,14,.25); 
+    z-index:8; 
+} 
+.wrapped-beaker-item::before {
+    content: "";
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 86px;
+    height: 44px;
+    background: repeating-linear-gradient(90deg, 
+        var(--paper-dark) 0px, var(--paper-dark) 4px, 
+        var(--paper) 4px, var(--paper) 10px
+    );
+    border: 2px solid var(--paper-dark);
+    border-radius: 44px 44px 4px 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+.wrapped-beaker-item::after {
+    content: "";
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 10px;
+    background-image: 
+        linear-gradient(#ffffff, #ffffff),
+        linear-gradient(#ffffff, #ffffff),
+        linear-gradient(#ffffff, #ffffff);
+    background-size: 100% 1.5px;
+    background-position: 0 0, 0 4px, 0 8px;
+    background-repeat: no-repeat;
+    border: 1px solid #b0b0b0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    border-radius: 2px;
+    z-index: 5;
+}
+
+.wrapped-pipette-item{ 
+    width:145px; 
+    height:24px; 
+    left:50%; 
+    top:57%; 
+    transform:translate(-50%,-50%); 
+    background: 
+        repeating-linear-gradient( 
+            -45deg, 
+            var(--paper-dark) 0px, var(--paper-dark) 5px, 
+            var(--paper) 5px, var(--paper) 14px, 
+            var(--paper-fold) 14px, var(--paper-fold) 20px 
+        ); 
+    border:2px solid #76502e; 
+    border-radius:5px; 
+    box-shadow:0 3px 6px rgba(48,28,14,.25); 
+    z-index:10; 
+} 
+
+.wrapped-spreader-item{ 
+    width:145px; 
+    height:30px; 
+    left:50%; 
+    top:73%; 
+    transform:translate(-50%,-50%); 
+    background: 
+        repeating-linear-gradient( 
+            -45deg, 
+            var(--paper-dark) 0px, var(--paper-dark) 5px, 
+            var(--paper) 5px, var(--paper) 14px, 
+            var(--paper-fold) 14px, var(--paper-fold) 20px 
+        ); 
+    border:2px solid #76502e; 
+    border-radius:4px 8px 8px 4px; 
+    clip-path: polygon(0% 50%, 15% 0%, 100% 0%, 100% 100%, 15% 100%); 
+    box-shadow:0 3px 6px rgba(48,28,14,.25); 
+    z-index:12; 
+} 
+
+.wrapped-lidikapas-item{ 
+    width:145px; 
+    height:26px; 
+    left:50%; 
+    top:89%; 
+    transform:translate(-50%,-50%); 
+    background: 
+        repeating-linear-gradient( 
+            -45deg, 
+            var(--paper-dark) 0px, var(--paper-dark) 5px, 
+            var(--paper) 5px, var(--paper) 14px, 
+            var(--paper-fold) 14px, var(--paper-fold) 20px 
+        ); 
+    border:2px solid #76502e; 
+    border-radius:10px 4px 4px 10px; 
+    clip-path: polygon(0% 40%, 12% 15%, 25% 10%, 100% 10%, 100% 90%, 25% 90%, 12% 85%, 0% 60%); 
+    box-shadow:0 3px 6px rgba(48,28,14,.25); 
+    z-index:14; 
+} 
+
+/* ========================================================= 
+    WORKSPACE 
+========================================================= */ 
+
+.workspace{ 
+    position:relative; 
+    min-height:710px; 
+    border-radius:16px; 
+    background: 
+        repeating-linear-gradient( 
+            0deg, 
+            rgba(93,54,28,.035) 0 2px, 
+            transparent 2px 12px 
+        ), 
+        linear-gradient( 
+            145deg, 
+            #d5a879, 
+            #bd8c5e 
+        ); 
+    border:3px solid #a87347; 
+    box-shadow: 
+        inset 0 0 35px rgba(74,43,22,.18), 
+        0 10px 35px rgba(62,42,23,.2); 
+    overflow:hidden; 
+} 
+
+.workspace-label{ 
+    position:absolute; 
+    left:50%; 
+    top:16px; 
+    transform:translateX(-50%); 
+    background:rgba(255,249,235,.92); 
+    border:1px solid #bda789; 
+    padding:7px 16px; 
+    border-radius:20px; 
+    font-size:10.5px; 
+    font-weight:bold; 
+    letter-spacing:.8px; 
+    z-index:100; 
+} 
+
+.work-table{ 
+    position:absolute; 
+    left:50%; 
+    top:54%; 
+    width:560px; 
+    height:460px; 
+    transform:translate(-50%,-50%); 
+    border-radius:14px; 
+    background: 
+        repeating-linear-gradient( 
+            90deg, 
+            rgba(101,58,28,.045) 0 3px, 
+            transparent 3px 13px 
+        ), 
+        linear-gradient( 
+            145deg, 
+            #d3a674, 
+            #bd8c5c 
+        ); 
+    border:3px solid rgba(115,73,40,.42); 
+    box-shadow: 
+        inset 0 0 35px rgba(73,43,23,.14), 
+        0 10px 25px rgba(74,45,23,.18); 
+} 
+
+.work-table-title{ 
+    position:absolute; 
+    top:10px; 
+    left:50%; 
+    transform:translateX(-50%); 
+    color:#6c5139; 
+    font-size:9.5px; 
+    font-weight:bold; 
+} 
+
+/* ZONA KERTAS / AREA KERJA */ 
+.paper-zone{ 
+    position:absolute; 
+    left:50%; 
+    top:53%; 
+    width:320px; 
+    height:320px; 
+    transform:translate(-50%,-50%); 
+    border:2px dashed rgba(112,77,43,.30); 
+    border-radius:8px; 
+    transition:.2s; 
+    pointer-events:none; 
+} 
+
+.paper-zone.active{ 
+    border-color:#4eb886; 
+    background:rgba(84,184,137,.10); 
+    box-shadow:0 0 0 5px rgba(84,184,137,.09); 
+} 
+
+.zone-label{ 
+    position:absolute; 
+    top:-25px; 
+    left:50%; 
+    transform:translateX(-50%); 
+    color:#75563a; 
+    font-size:8.5px; 
+    font-weight:bold; 
+    white-space:nowrap; 
+} 
+
+/* ========================================================= 
+    MEJA PEMBUATAN LIDI KAPAS INTERAKTIF 
+========================================================= */ 
+.cotton-swab-maker{ 
+    position:absolute; 
+    left:50%; 
+    top:52%; 
+    width:420px; 
+    height:200px; 
+    transform:translate(-50%,-50%); 
+    display:none; 
+    z-index:20; 
+    align-items:center; 
+    justify-content:center; 
+} 
+
+.work-lidi{ 
+    position:absolute; 
+    width:220px; 
+    height:10px; 
+    background:linear-gradient(90deg, var(--wood), var(--wood-light)); 
+    border:1px solid #8c6035; 
+    border-radius:5px; 
+    left:50%; 
+    top:50%; 
+    transform:translate(-50%,-50%); 
+} 
+
+.finished-cotton-swab{ 
+    position:absolute; 
+    width:240px; 
+    height:26px; 
+    left:50%; 
+    top:50%; 
+    transform:translate(-50%,-50%); 
+    display:none; 
+    align-items:center; 
+    z-index:22; 
+    cursor:grab; 
+    touch-action:none; 
+} 
+
+.swab-cotton-head{ 
+    width:35px; 
+    height:24px; 
+    background:var(--cotton); 
+    border:1.5px solid #d0d0d0; 
+    border-radius:50% 30% 30% 50%; 
+    box-shadow:inset 0 0 5px rgba(0,0,0,.08); 
+    margin-right:-3px; 
+    z-index:2; 
+} 
+
+.swab-stick-body{ 
+    height:8px; 
+    flex:1; 
+    background:linear-gradient(90deg, var(--wood), var(--wood-light)); 
+    border:1px solid #8c6035; 
+    border-radius:4px; 
+} 
+
+/* ========================================================= 
+    KERTAS CAWAN (KOTAK) 
+========================================================= */ 
+.table-paper{ 
+    position:absolute; 
+    left:50%; 
+    top:50%; 
+    width:280px; 
+    height:280px; 
+    transform:translate(-50%,-50%); 
+    background: 
+        repeating-linear-gradient(0deg, rgba(90,55,22,.06) 0 2px, transparent 2px 8px), 
+        repeating-linear-gradient(90deg, rgba(90,55,22,.04) 0 2px, transparent 2px 11px), 
+        var(--paper); 
+    border:2px solid var(--paper-dark); 
+    box-shadow:0 10px 15px rgba(70,41,20,.25); 
+    display:none; 
+    z-index:10; 
+    overflow:hidden; 
+    touch-action:none; 
+    perspective:600px; 
+    transform-style:preserve-3d; 
+} 
+
+.table-paper.full-flip{ 
+    width:85px; 
+    height:85px; 
+    border-radius:50%; 
+    transform:translate(-50%,-50%) rotateY(180deg); 
+    box-shadow:inset 0 0 15px rgba(0,0,0,.20), 0 5px 10px rgba(0,0,0,.30); 
+    z-index:100; 
+} 
+
+.table-paper.full-flip::after{ 
+    content:""; 
+    position:absolute; top:6px; bottom:6px; left:3px; width:30px; 
+    background:linear-gradient(135deg, #c9a672, #b89460); 
+    clip-path: polygon(0 0, 100% 50%, 0 100%); 
+    border-left:2px solid var(--paper-dark); 
+    opacity:1 !important; z-index:101; pointer-events:none; 
+} 
+
+.table-paper.full-flip::before{ 
+    content:""; 
+    position:absolute; top:6px; bottom:6px; right:3px; width:30px; 
+    background:linear-gradient(225deg, #c9a672, #b89460); 
+    clip-path: polygon(0 50%, 100% 0, 100% 100%); 
+    border-right:2px solid var(--paper-dark); 
+    opacity:1 !important; z-index:101; pointer-events:none; 
+} 
+
+.table-paper.full-flip .work-petri, 
+.table-paper.full-flip .work-beaker, 
+.table-paper.full-flip .fold-line, 
+.table-paper.full-flip [class^="drag-"]{ 
+    opacity:0 !important; 
+} 
+
+.work-petri{ 
+    position:absolute; left:50%; top:50%; width:120px; height:120px; 
+    transform:translate(-50%,-50%); border-radius:50%; 
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(219,239,233,.65) 45%, rgba(151,179,170,.42)); 
+    border:4.5px solid rgba(238,248,244,.95); 
+    box-shadow:inset 0 0 12px rgba(65,95,86,.27), 0 6px 12px rgba(55,33,18,.26); 
+    display:none; z-index:5; pointer-events:none; 
+} 
+
+.work-petri:before{ 
+    content:""; position:absolute; inset:8px; border-radius:50%; 
+    border:2px solid rgba(111,141,132,.55); 
+} 
+
+.work-lid{ 
+    position:absolute; inset:-7px; border-radius:50%; 
+    border:2.5px solid rgba(255,255,255,.9); background:rgba(255,255,255,.10); 
+} 
+
+/* WORK BEAKER (GELAS KIMIA DI ATAS MEJA SAAT DIBUNGKUS) */ 
+.work-beaker{ 
+    position:absolute; left:50%; top:50%; width:110px; height:140px; 
+    transform:translate(-50%,-50%); display:none; z-index:15; pointer-events:none; 
+} 
+.work-beaker.active-beaker {
+    filter: drop-shadow(0 0 6px rgba(84,184,137,.7));
+}
+
+.work-beaker-glass{ 
+    position:absolute; left:50%; bottom:0; width:88px; height:108px; 
+    transform:translateX(-50%); 
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(210,230,225,.6) 60%, rgba(140,170,160,.35)); 
+    border:3.5px solid rgba(230,245,240,.95); 
+    border-top: none; 
+    border-radius: 0 0 12px 12px; 
+    box-shadow: inset 0 0 10px rgba(78,105,97,.3), 0 6px 12px rgba(48,29,15,.25); 
+} 
+.work-beaker-glass:before{ 
+    content:""; position:absolute; top:-7px; left:-7px; right:-7px; height:9px; 
+    border:3.5px solid rgba(230,245,240,.95); border-radius:6px; background: rgba(255,255,255,0.3); 
+} 
+.work-beaker-tips{ 
+    position:absolute; bottom:6px; left:50%; transform:translateX(-50%); width:60px; height:65px; 
+    display:flex; justify-content:center; gap:4px; align-items:flex-end; 
+} 
+.work-beaker-tips .blue-tip{ 
+    width:10px; height:52px; 
+} 
+
+/* TAHAP 2: KERTAS KOTAK DI ATAS GELAS KIMIA */ 
+.work-beaker-paper-cap {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 40px;
+    background: repeating-linear-gradient(0deg, rgba(90,55,22,.06) 0 2px, transparent 2px 8px), var(--paper);
+    border: 2px solid var(--paper-dark);
+    border-radius: 6px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    z-index: 20;
+    display: none;
+    transition: all 0.6s ease;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+/* TAHAP 3: KERTAS MELENGKUNG/MENGUTUB BERKERUT KE BAWAH PERSIS SEPERTI FOTO REFERENSI (VERTICAL PLEATS MENGGUNAKAN PSEUDO-ELEMENT) */
+.work-beaker-paper-cap.wrapped-down {
+    height: 75px;
+    border-radius: 40px 40px 6px 6px;
+    background: var(--paper);
+    overflow: hidden;
+}
+
+.work-beaker-paper-cap.wrapped-down::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--paper-dark) 0px,
+        var(--paper-dark) 4px,
+        var(--paper) 4px,
+        var(--paper) 10px
+    );
+    opacity: 0.85;
+    border-radius: 40px 40px 6px 6px;
+}
+
+/* BENANG PITA DI IKATAN LEHER (MELINGKAR RAPI DI LEHER GELAS) */ 
+.work-beaker-string {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92px;
+    height: 12px;
+    z-index: 25;
+    display: none;
+}
+.work-beaker-string::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(#ffffff, #ffffff),
+        linear-gradient(#ffffff, #ffffff),
+        linear-gradient(#ffffff, #ffffff);
+    background-size: 100% 1.5px;
+    background-position: 0 1px, 0 5px, 0 9px;
+    background-repeat: no-repeat;
+    border: 1px solid #b0b0b0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    border-radius: 2px;
+}
+.work-beaker-string::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 8px;
+    background: #ffffff;
+    border: 1px solid #b0b0b0;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.paper-fold-top, .paper-fold-bottom{ 
+    position:absolute; background:var(--paper-fold); border-color:var(--paper-dark); 
+    z-index:15; pointer-events:none; transition:all .7s cubic-bezier(.2,.75,.25,1); 
+} 
+.paper-fold-top{left:0; right:0; top:0; height:0; border-bottom:2px solid var(--paper-dark);} 
+.table-paper.top-done .paper-fold-top{height:140px;} 
+
+.paper-fold-bottom{left:0; right:0; bottom:0; height:0; border-top:2px solid var(--paper-dark);} 
+.table-paper.bottom-done .paper-fold-bottom{height:140px;} 
+
+.paper-fold-left{ 
+    position:absolute; top:0; bottom:0; left:0; width:0; background:var(--paper-tip); 
+    border-right:2px solid var(--paper-dark); z-index:18; pointer-events:none; 
+    transition:all .7s cubic-bezier(.2,.75,.25,1); transform-origin:center right; 
+} 
+.table-paper.left-done .paper-fold-left{width:70px; clip-path:polygon(0 0, 100% 50%, 0 100%);} 
+.table-paper.left-back .paper-fold-left{transform:rotateY(180deg); background-color:#c49a68;} 
+
+.paper-fold-right{ 
+    position:absolute; top:0; bottom:0; right:0; width:0; background:var(--paper-tip); 
+    border-left:2px solid var(--paper-dark); z-index:18; pointer-events:none; 
+    transition:all .7s cubic-bezier(.2,.75,.25,1); transform-origin:center left; 
+} 
+.table-paper.right-done .paper-fold-right{width:70px; clip-path:polygon(0 50%, 100% 0, 100% 100%);} 
+.table-paper.right-back .paper-fold-right{transform:rotateY(-180deg); background-color:#c49a68;} 
+
+.fold-line{position:absolute; background:rgba(100,65,30,.35); opacity:0; z-index:45; pointer-events:none; transition:.4s;} 
+.fold-line.top{left:0;right:0;top:140px;height:2px;border-top:2px dashed rgba(100,65,30,.35);} 
+.fold-line.bottom{left:0;right:0;bottom:140px;height:2px;border-top:2px dashed rgba(100,65,30,.35);} 
+.fold-line.left{top:0;bottom:0;left:70px;width:2px;border-left:2px dashed rgba(100,65,30,.35);} 
+.fold-line.right{top:0;bottom:0;right:70px;width:2px;border-right:2px dashed rgba(100,65,30,.35);} 
+
+.table-paper.top-ready .fold-line.top{opacity:1;} 
+.table-paper.bottom-ready .fold-line.bottom{opacity:1;} 
+.table-paper.left-ready .fold-line.left{opacity:1;} 
+.table-paper.right-ready .fold-line.right{opacity:1;} 
+
+.drag-top, .drag-bottom, .drag-left, .drag-right{ 
+    position:absolute; z-index:60; cursor:grab; touch-action:none; background:transparent; 
+} 
+.drag-top{top:0;left:0;right:0;height:140px;} 
+.drag-bottom{bottom:0;left:0;right:0;height:140px;} 
+.drag-left{left:0;top:0;bottom:0;width:70px;} 
+.drag-right{right:0;top:0;bottom:0;width:70px;} 
+
+/* ========================================================= 
+    KERTAS PANJANG, PIPET, PENYEBAR & LIDI KAPAS 
+========================================================= */ 
+.table-paper-long{ 
+    position:absolute; 
+    left:50%; top:50%; width:420px; height:150px; 
+    transform:translate(-50%,-50%); 
+    background:var(--paper); border:2px solid var(--paper-dark); 
+    box-shadow:0 10px 15px rgba(70,41,20,.25); display:none; z-index:10; 
+} 
+
+.pocket-area{position:absolute; left:0; top:0; bottom:0; width:110px;} 
+
+.fold-siku{ 
+    position:absolute; top:0; left:0; bottom:0; width:75px; 
+    background:var(--paper-fold); border-right:2px solid var(--paper-dark); 
+    clip-path:polygon(0 0, 100% 0, 0 100%); display:none; z-index:12; 
+} 
+
+.pocket-back{position:absolute; inset:0; background:var(--paper-tip); display:none; z-index:11;} 
+
+.pocket-opening{ 
+    position:absolute; top:12px; bottom:12px; left:0; width:85px; 
+    background:rgba(40,25,12,.4); border-radius:0 50% 50% 0; display:none; z-index:13; 
+} 
+
+.fold-sama-kaki{ 
+    position:absolute; top:0; left:0; bottom:0; width:100px; 
+    background:var(--paper); border-right:2px solid var(--paper-dark); 
+    clip-path:polygon(0 0, 100% 50%, 0 100%); display:none; z-index:20; 
+} 
+
+.work-pipette{ 
+    position:absolute; left:50%; top:50%; width:360px; height:24px; 
+    transform:translate(-50%,-50%); display:none; z-index:15; pointer-events:none; 
+} 
+
+.work-spreader{ 
+    position:absolute; left:50%; top:50%; width:360px; height:32px; 
+    transform:translate(-50%,-50%); display:none; z-index:15; pointer-events:none; 
+} 
+
+.work-lidikapas{ 
+    position:absolute; left:50%; top:50%; width:360px; height:26px; 
+    transform:translate(-50%,-50%); display:none; z-index:15; pointer-events:none; 
+} 
+
+.paper-wrap{ 
+    position:absolute; left:50%; top:50%; width:360px; height:24px; 
+    transform:translate(-50%,-50%); display:none; z-index:25; cursor:pointer; 
+} 
+
+.paper-wrap-spreader{ 
+    position:absolute; left:50%; top:50%; width:360px; height:32px; 
+    transform:translate(-50%,-50%); display:none; z-index:25; cursor:pointer; 
+} 
+
+.paper-wrap-lidikapas{ 
+    position:absolute; left:50%; top:50%; width:360px; height:26px; 
+    transform:translate(-50%,-50%); display:none; z-index:25; cursor:pointer; 
+} 
+
+.paper-wrap-body{ 
+    position:absolute; inset:0; 
+    background: repeating-linear-gradient(-45deg, var(--paper-dark) 0px, var(--paper-dark) 7px, var(--paper) 7px, var(--paper) 18px, var(--paper-fold) 18px, var(--paper-fold) 24px); 
+    border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,.3); 
+} 
+
+.paper-wrap-spreader-body{ 
+    position:absolute; inset:0; 
+    background: repeating-linear-gradient(-45deg, var(--paper-dark) 0px, var(--paper-dark) 7px, var(--paper) 7px, var(--paper) 18px, var(--paper-fold) 18px, var(--paper-fold) 24px); 
+    border-radius:4px 10px 10px 4px; 
+    clip-path: polygon(0% 50%, 15% 0%, 100% 0%, 100% 100%, 15% 100%); 
+    box-shadow:0 4px 8px rgba(0,0,0,.3); 
+} 
+
+.paper-wrap-lidikapas-body{ 
+    position:absolute; inset:0; 
+    background: repeating-linear-gradient(-45deg, var(--paper-dark) 0px, var(--paper-dark) 7px, var(--paper) 7px, var(--paper) 18px, var(--paper-fold) 18px, var(--paper-fold) 24px); 
+    border-radius:10px 4px 4px 10px; 
+    clip-path: polygon(0% 40%, 12% 15%, 25% 10%, 100% 10%, 100% 90%, 25% 90%, 12% 85%, 0% 60%); 
+    box-shadow:0 4px 8px rgba(0,0,0,.3); 
+} 
+
+.drag-paper-wrap{ 
+    position:absolute; top:50%; left:calc(50% + 190px); width:35px; height:150px; 
+    transform:translate(-50%,-50%); cursor:grab; touch-action:none; z-index:50; display:none; 
+} 
+.drag-paper-wrap:active{cursor:grabbing;} 
+.paper-moving-edge{position:absolute; right:0; top:0; bottom:0; width:10px; background:var(--paper-dark); border-radius:3px;} 
+
+/* ========================================================= 
+    PROSEDUR & LAINNYA 
+========================================================= */ 
+.step{ 
+    display:flex; gap:8px; padding:8px; margin-bottom:6px; border-radius:8px; 
+    background:#f1e8da; border:1px solid transparent; font-size:8.5px; line-height:1.4; color:#806e5b; 
+} 
+.step.active{border-color:#55b989; background:#e0f2e8; color:#265f49; font-weight:bold;} 
+.step.done{color:#31805f; opacity:.7;} 
+
+.step-number{ 
+    min-width:17px; height:17px; border-radius:50%; background:#d5c3aa; 
+    display:flex; align-items:center; justify-content:center; font-size:7.5px; font-weight:bold; 
+} 
+.step.active .step-number{background:#54b889; color:white;} 
+
+.instruction-box{ 
+    position:absolute; left:50%; bottom:14px; transform:translateX(-50%); 
+    width:min(480px,90%); padding:9px 12px; background:rgba(255,249,238,.95); 
+    border:1px solid #c5af91; border-radius:8px; text-align:center; font-size:9.5px; color:#654b31; z-index:150; box-shadow:0 5px 12px rgba(70,42,22,.12); 
+} 
+.instruction-box strong{color:#28785a;} 
+
+.reset-btn{ 
+    width:100%; border:1px solid #b89f80; background:#fff8ec; color:#60482f; 
+    padding:8px; border-radius:6px; font-size:8.5px; font-weight:bold; cursor:pointer; margin-top:10px; 
+} 
+
+.toast{ 
+    position:fixed; left:50%; top:20px; transform:translateX(-50%) translateY(-20px); 
+    opacity:0; pointer-events:none; background:#344b40; color:white; padding:9px 15px; 
+    border-radius:7px; font-size:9.5px; z-index:3000; transition:.25s; 
+} 
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);} 
+
+.modal{ 
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center; 
+    background:rgba(30,21,13,.62); opacity:0; pointer-events:none; transition:.25s; z-index:4000; 
+} 
+.modal.show{opacity:1; pointer-events:auto;} 
+
+.modal-card{ 
+    width:min(410px,90vw); background:#fff8ec; border-radius:14px; padding:22px; text-align:center; 
+    box-shadow:0 20px 45px rgba(0,0,0,.3); 
+} 
+.modal-card .check{ 
+    width:50px; height:50px; margin:0 auto 10px; border-radius:50%; 
+    display:flex; align-items:center; justify-content:center; background:#dff2e8; color:#2f8a64; font-size:24px; 
+} 
+.modal-card h2{margin:0 0 6px; font-size:16px;} 
+.modal-card p{font-size:9.5px; line-height:1.6; color:#786653;} 
+.modal-card button{ 
+    border:0; background:#348563; color:white; padding:9px 18px; border-radius:6px; font-size:8.5px; cursor:pointer; 
+} 
+
+
+/* =========================================================
+   MOBILE / TOUCH-FIRST DRAG SYSTEM
+   HP menjadi fokus utama: layout mengikuti viewport dan
+   semua objek tetap draggable dengan jari.
+========================================================= */
+html, body { overflow-x:hidden; }
+body { -webkit-tap-highlight-color:transparent; }
+
+/* Pointer events dipakai oleh seluruh drag element */
+.basket-paper, .instrument, .tray-lidi-item, .tray-kapas-item,
+.tray-finished-swab, .drag-paper-wrap, .drag-top, .drag-bottom,
+.drag-left, .drag-right, .work-beaker-paper-cap {
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-touch-callout:none;
+    touch-action:none;
+}
+
+@media (max-width: 800px){
+    .header{ padding:12px 10px 8px; }
+    .header h1{ font-size:clamp(14px,4vw,19px); line-height:1.25; }
+
+    .page{
+        width:100%;
+        max-width:none;
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+        padding:0 8px 18px;
+    }
+
+    .workspace{
+        order:1;
+        width:100%;
+        min-height:clamp(470px, 118vw, 610px);
+        height:auto;
+        border-radius:14px;
+        overflow:hidden;
+    }
+
+    .storage-panel{
+        order:2;
+        width:100%;
+        margin:0;
+        padding:10px;
+    }
+
+    .procedure-panel{ display:none; }
+
+    /* Meja kerja mengikuti lebar HP, bukan fixed 560px */
+    .work-table{
+        width:min(92vw, 560px);
+        height:min(72vw, 460px);
+        min-height:330px;
+        top:50%;
+    }
+
+    .paper-zone{
+        width:min(58vw,320px);
+        height:min(58vw,320px);
+    }
+
+    .table-paper{
+        width:min(58vw,280px);
+        height:min(58vw,280px);
+    }
+
+    .table-paper-long{
+        width:min(88vw,420px);
+        height:min(31vw,150px);
+        min-height:105px;
+    }
+
+    .work-petri{ width:clamp(82px,25vw,120px); height:clamp(82px,25vw,120px); }
+    .work-beaker{ transform:translate(-50%,-50%) scale(clamp(.72, 24vw / 110, 1)); }
+
+    .work-pipette,
+    .work-spreader,
+    .work-lidikapas,
+    .paper-wrap,
+    .paper-wrap-spreader,
+    .paper-wrap-lidikapas{
+        width:min(78vw,360px);
+    }
+
+    .drag-paper-wrap{
+        left:calc(50% + min(38vw,190px));
+        width:44px;
+        height:min(42vw,150px);
+        min-height:105px;
+    }
+
+    /* Storage lebih mudah disentuh */
+    .storage-area{ gap:10px; }
+    .basket{ height:145px; }
+    .tray{ height:270px; }
+    .wrapped-tray{ height:255px; }
+
+    .basket-paper.square{ width:78px; height:78px; }
+    .basket-paper.long{ width:48px; height:92px; }
+    .paper-pieces{ width:155px; height:96px; }
+
+    .tray-petri{ transform:translate(-50%,-50%) scale(.9); }
+    .tray-beaker{ left:10px; top:45px; transform:scale(.9); transform-origin:center; }
+    .tray-string{ right:10px; top:45px; transform:scale(.9); transform-origin:center; }
+    .tray-pipette{ left:10px; top:112px; transform:scale(.88); transform-origin:left center; }
+    .tray-spreader{ right:10px; top:112px; transform:scale(.88); transform-origin:right center; }
+    .tray-lidi-item{ width:72px; min-height:12px; }
+    .tray-kapas-item{ width:46px; height:42px; }
+    .tray-finished-swab{ width:120px; }
+
+    .instruction-box{
+        width:calc(100% - 20px);
+        bottom:9px;
+        padding:8px 10px;
+        font-size:10px;
+        line-height:1.35;
+    }
+
+    .panel-title{ font-size:10px; }
+    .reset-btn{ min-height:38px; font-size:10px; }
+}
+
+@media (max-width:420px){
+    .workspace{ min-height:500px; }
+    .work-table{ height:360px; min-height:330px; }
+    .paper-zone{ width:55vw; height:55vw; }
+    .table-paper{ width:55vw; height:55vw; }
+    .table-paper-long{ width:88vw; height:112px; }
+    .drag-paper-wrap{ left:calc(50% + 39vw); }
+    .tray{ height:255px; }
+}
+
+/* =========================================================
+   TOUCH DRAG VISUAL FEEDBACK
+========================================================= */
+.is-touch-dragging{
+    cursor:grabbing !important;
+    filter:drop-shadow(0 8px 10px rgba(50,30,15,.28));
+}
+
+@media(max-width:1100px){ 
+    .page{grid-template-columns:210px minmax(530px,1fr);} 
+    .procedure-panel{display:none;} 
+} 
+@media(max-width:800px){ 
+    .page{display:flex; flex-direction:column; width:96vw;} 
+    .storage-panel{order:2; margin-bottom:12px;} 
+    .workspace{order:1; min-height:490px;} 
+} 
+</style> 
+</head> 
+
+<body> 
+
+<header class="header"> 
+    <h1>SIMULASI PEMBUNGKUSAN ALAT PRAKTIKUM MIKROBIOLOGI</h1> 
+</header> 
+
+<div class="page"> 
+    <!-- PANEL PENYIMPANAN --> 
+    <aside class="storage-panel"> 
+        <div class="panel-title">PENYIMPANAN ALAT</div> 
+        <div class="storage-area"> 
+            <!-- KERANJANG KERTAS --> 
+            <div class="basket" id="basket"> 
+                <div class="basket-label">KERANJANG KERTAS</div> 
+                <div class="paper-pieces"> 
+                    <div class="basket-paper square" id="squarePaper" title="Ambil kertas kotak"> 
+                        <div class="paper-name">KERTAS KOTAK</div> 
+                        <div class="paper-counter" id="squareCounter">Sisa: 2</div> 
+                    </div> 
+                    <div class="basket-paper long" id="longPaper" title="Ambil kertas panjang"> 
+                        <div class="paper-name">KERTAS PANJANG</div> 
+                        <div class="paper-counter" id="longCounter">Sisa: 3</div> 
+                    </div> 
+                </div> 
+            </div> 
+
+            <!-- BAKI ALAT --> 
+            <div class="tray" id="tray"> 
+                <div class="tray-label">BAKI ALAT</div> 
+                <div class="tray-petri instrument" id="trayPetri"> 
+                    <div class="petri"><div class="petri-lid"></div></div> 
+                    <div class="petri-label">CAWAN PETRI</div> 
+                </div> 
+
+                <!-- GELAS KIMIA + TIP PIPET BIRU ACAK --> 
+                <div class="tray-beaker instrument" id="trayBeaker" title="Gelas Kimia & Tip Pipet Biru 1mL"> 
+                    <div class="beaker-container"> 
+                        <div class="beaker-spout"></div> 
+                        <div class="beaker-scale"></div> 
+                        <div class="beaker-tips"> 
+                            <div class="blue-tip"></div> 
+                            <div class="blue-tip"></div> 
+                            <div class="blue-tip"></div> 
+                            <div class="blue-tip"></div> 
+                            <div class="blue-tip"></div> 
+                        </div> 
+                    </div> 
+                    <div class="petri-label" style="bottom:-16px;">GELAS KIMIA</div> 
+                </div> 
+
+                <!-- BENANG KASUR PUTIH --> 
+                <div class="tray-string instrument" id="trayString" title="Benang Kasur Putih"> 
+                    <div class="string-ball"> 
+                        <div class="string-tail"></div> 
+                    </div> 
+                    <div class="petri-label" style="bottom:-16px;">BENANG KASUR</div> 
+                </div> 
+
+                <div class="tray-pipette instrument" id="trayPipette"> 
+                    <div class="pipette-glass-vert"> 
+                        <div class="pipette-bulb-vert"></div> 
+                        <div class="pipette-body-vert"><div class="pipette-marks-vert"></div></div> 
+                        <div class="pipette-tip-vert"></div> 
+                    </div> 
+                    <div class="petri-label">PIPET UKUR</div> 
+                </div> 
+
+                <div class="tray-spreader instrument" id="traySpreader"> 
+                    <div class="spreader-glass-horiz"> 
+                        <div class="spreader-triangle-horiz"></div> 
+                        <div class="spreader-stem-horiz"></div> 
+                    </div> 
+                    <div class="petri-label">BATANG PENYEBAR</div> 
+                </div> 
+
+                <!-- BAHAN LIDI & KAPAS TERPISAH --> 
+                <div class="tray-materials"> 
+                    <div class="tray-lidi-item" id="trayLidi" title="Batang Lidi Kayu"></div> 
+                    <div class="tray-kapas-item" id="trayKapas" title="Kapas Non-Penyerap"></div> 
+                </div> 
+
+                <!-- LIDI KAPAS JADI DI BAKI --> 
+                <div class="tray-finished-swab instrument" id="trayFinishedSwab" title="Lidi Kapas Jadi"> 
+                    <div style="width:100%; height:100%; display:flex; align-items:center;"> 
+                        <div style="width:28px; height:20px; background:var(--cotton); border:1.5px solid #d0d0d0; border-radius:50% 30% 30% 50%; margin-right:-3px; z-index:2;"></div> 
+                        <div style="height:6px; flex:1; background:linear-gradient(90deg, var(--wood), var(--wood-light)); border:1px solid #8c6035; border-radius:3px;"></div> 
+                    </div> 
+                    <div class="petri-label" style="bottom:-14px;">LIDI KAPAS</div> 
+                </div> 
+
+                <div class="petri-label" style="bottom:4px; left:50%; transform:translateX(-50%); background:none; color:#523822; font-weight:bold;">BAHAN LIDI & KAPAS</div> 
+            </div> 
+
+            <!-- BAKI TERBUNGKUS --> 
+            <div class="wrapped-tray" id="wrappedTray"> 
+                <div class="tray-label">BAKI ALAT TERBUNGKUS</div> 
+                <div class="wrapped-empty" id="wrappedEmpty"> 
+                    KOSONG<br>hasil pembungkusan masuk di sini 
+                </div> 
+
+                <div class="wrapped-item wrapped-petri-folded" id="wrappedPetri"></div> 
+                <div class="wrapped-item wrapped-beaker-item" id="wrappedBeaker"></div> 
+                <div class="wrapped-item wrapped-pipette-item" id="wrappedPipette"></div> 
+                <div class="wrapped-item wrapped-spreader-item" id="wrappedSpreader"></div> 
+                <div class="wrapped-item wrapped-lidikapas-item" id="wrappedLidikapas"></div> 
+            </div> 
+        </div> 
+
+        <button class="reset-btn" id="resetBtn">↻ ULANGI SIMULASI</button> 
+    </aside> 
+
+    <!-- WORKSPACE --> 
+    <main class="workspace"> 
+        <div class="workspace-label">AREA PEMBUNGKUSAN</div> 
+
+        <div class="work-table" id="workTable"> 
+            <div class="work-table-title">BAKI KERJA</div> 
+
+            <div class="paper-zone" id="paperZone"> 
+                <div class="zone-label" id="zoneLabel">LETAKKAN BAHAN/KERTAS DI SINI</div> 
+            </div> 
+
+            <!-- GELAS KIMIA DI MEJA KERJA --> 
+            <div class="work-beaker" id="workBeaker"> 
+                <div class="work-beaker-glass"></div> 
+                <div class="work-beaker-tips"> 
+                    <div class="blue-tip"></div> 
+                    <div class="blue-tip"></div> 
+                    <div class="blue-tip"></div> 
+                    <div class="blue-tip"></div> 
+                    <div class="blue-tip"></div> 
+                </div> 
+                <!-- TUTUP KERTAS DI ATAS (BENTUK MELENGKUNG BERKERUT PERSIS SEPERTI FOTO) --> 
+                <div class="work-beaker-paper-cap" id="workBeakerPaperCap" title="Klik atau seret untuk merapikan tutup kertas"></div> 
+                <!-- BENANG IKATAN DI LEHER GELAS --> 
+                <div class="work-beaker-string" id="workBeakerString"></div> 
+            </div> 
+
+            <!-- KERTAS CAWAN --> 
+            <div class="table-paper" id="tablePaper"> 
+                <div class="work-petri" id="workPetri"><div class="work-lid"></div></div> 
+                <div class="paper-fold-top" id="paperFoldTop"></div> 
+                <div class="paper-fold-bottom" id="paperFoldBottom"></div> 
+                <div class="paper-fold-left" id="paperFoldLeft"></div> 
+                <div class="paper-fold-right" id="paperFoldRight"></div> 
+                <div class="fold-line top"></div><div class="fold-line bottom"></div><div class="fold-line left"></div><div class="fold-line right"></div> 
+                <div class="drag-top" id="dragTop"></div><div class="drag-bottom" id="dragBottom"></div><div class="drag-left" id="dragLeft"></div><div class="drag-right" id="dragRight"></div> 
+            </div> 
+
+            <!-- KERTAS PANJANG --> 
+            <div class="table-paper-long" id="tablePaperLong"> 
+                <div class="pocket-area" id="pocketArea"> 
+                    <div class="fold-siku" id="foldSiku"></div> 
+                    <div class="pocket-back" id="pocketBack"></div> 
+                    <div class="pocket-opening" id="pocketOpening"></div> 
+                    <div class="fold-sama-kaki" id="foldSamaKaki"></div> 
+                </div> 
+
+                <div class="work-pipette" id="workPipette"> 
+                    <div class="pipette-glass-vert" style="width:100%; height:100%;"> 
+                        <div class="pipette-bulb-vert"></div> 
+                        <div class="pipette-body-vert"><div class="pipette-marks-vert"></div></div> 
+                        <div class="pipette-tip-vert"></div> 
+                    </div> 
+                </div> 
+
+                <div class="work-spreader" id="workSpreader"> 
+                    <div class="spreader-glass-horiz" style="width:100%; height:100%;"> 
+                        <div class="spreader-triangle-horiz"></div> 
+                        <div class="spreader-stem-horiz"></div> 
+                    </div> 
+                </div> 
+
+                <div class="work-lidikapas" id="workLidikapas"> 
+                    <div style="width:100%; height:100%; display:flex; align-items:center;"> 
+                        <div style="width:32px; height:24px; background:var(--cotton); border:1.5px solid #d0d0d0; border-radius:50% 30% 30% 50%; margin-right:-3px; z-index:2;"></div> 
+                        <div style="height:8px; flex:1; background:linear-gradient(90deg, var(--wood), var(--wood-light)); border:1px solid #8c6035; border-radius:4px;"></div> 
+                    </div> 
+                </div> 
+            </div> 
+
+            <!-- PEMBUATAN LIDI KAPAS DI MEJA --> 
+            <div class="cotton-swab-maker" id="cottonSwabMaker"> 
+                <div class="work-lidi" id="workLidiStick"></div> 
+                <div class="finished-cotton-swab" id="finishedCottonSwab"> 
+                    <div class="swab-cotton-head"></div> 
+                    <div class="swab-stick-body"></div> 
+                </div> 
+            </div> 
+
+            <div class="paper-wrap" id="paperWrap"><div class="paper-wrap-body"></div></div> 
+            <div class="paper-wrap-spreader" id="paperWrapSpreader"><div class="paper-wrap-spreader-body"></div></div> 
+            <div class="paper-wrap-lidikapas" id="paperWrapLidikapas"><div class="paper-wrap-lidikapas-body"></div></div> 
+
+            <div class="drag-paper-wrap" id="dragPaperWrap"><div class="paper-moving-edge" id="paperMovingEdge"></div></div> 
+        </div> 
+
+        <div class="instruction-box" id="instruction"></div> 
+    </main> 
+
+    <!-- PROSEDUR --> 
+    <aside class="procedure-panel"> 
+        <div class="panel-title">PROSEDUR</div> 
+        <div id="procedureList"></div> 
+    </aside> 
+</div> 
+
+<div class="toast" id="toast"></div> 
+
+<div class="modal" id="finishModal"> 
+    <div class="modal-card"> 
+        <div class="check">✓</div> 
+        <h2 id="modalTitle">Pembungkusan Berhasil!</h2> 
+        <p id="modalDesc"></p> 
+        <button id="closeModal">Selesai dan Simpan</button> 
+    </div> 
+</div> 
+
+<script> 
+const petriProcedures = [ 
+    { id:1, text:"Ambil kertas kotak dari keranjang dan bentangkan di atas meja." }, 
+    { id:2, text:"Ambil cawan petri, letakkan tepat di bagian tengah kertas." }, 
+    { id:3, text:"Tarik bagian atas kertas ke bawah menutup setengah cawan." }, 
+    { id:4, text:"Tarik bagian bawah kertas ke atas menutupi cawan sepenuhnya." }, 
+    { id:5, text:"Lipat sisi ujung kiri kertas membentuk segitiga rapi." }, 
+    { id:6, text:"Lipat sisi ujung kanan kertas dengan simetris." }, 
+    { id:7, text:"Kunci ujung segitiga ke belakang, lalu balikkan cawan petri." } 
+]; 
+
+const pipetteProcedures = [ 
+    { id:1, text:"Ambil kertas panjang dari keranjang dan bentangkan memanjang di meja kerja." }, 
+    { id:2, text:"Klik ujung kiri kertas untuk melipat bentuk segitiga siku-siku." }, 
+    { id:3, text:"Klik sekali lagi melipat ke dalam menjadi kantong segitiga." }, 
+    { id:4, text:"Seret pipet ukur dari baki, selipkan ujung atasnya masuk penuh ke kantong." }, 
+    { id:5, text:"Pegang & seret kertas ke kanan untuk melilitkan kertas berpilin spiral." }, 
+    { id:6, text:"Pipet terbungkus rapi otomatis masuk ke Baki Terbungkus." } 
+]; 
+
+const spreaderProcedures = [ 
+    { id:1, text:"Ambil kertas panjang dari keranjang dan bentangkan memanjang di meja kerja." }, 
+    { id:2, text:"Klik ujung kiri kertas melipat segitiga siku-siku." }, 
+    { id:3, text:"Klik sekali lagi membentuk kantong segitiga pelindung." }, 
+    { id:4, text:"Seret batang penyebar dari baki, selipkan kepala segitiganya ke kantong." }, 
+    { id:5, text:"Seret kertas ke kanan untuk melilitkan pilinan spiral rapi." }, 
+    { id:6, text:"Batang penyebar terbungkus masuk ke Baki Terbungkus." } 
+]; 
+
+const lidikapasProcedures = [ 
+    { id:1, text:"Ambil batang lidi dari baki dan letakkan di area baki kerja." }, 
+    { id:2, text:"Ambil gumpalan kapas dari baki, seret ke batang lidi untuk memilinnya otomatis." }, 
+    { id:3, text:"Ambil kertas panjang dari keranjang dan bentangkan di meja kerja." }, 
+    { id:4, text:"Klik dua kali ujung kiri kertas untuk membuat kantong segitiga pelindung." }, 
+    { id:5, text:"Ambil lidi kapas dari baki alat dan seret masuk ke dalam kantong." }, 
+    { id:6, text:"Seret kertas ke kanan untuk melilitkan spiral. Selesai dan siap sterilisasi!" } 
+]; 
+
+const beakerProcedures = [ 
+    { id:1, text:"Ambil gelas kimia (berisi tip pipet biru di bagian bawah) dan letakkan di tengah baki kerja." }, 
+    { id:2, text:"Ambil kertas kotak dari keranjang dan letakkan menutupi bagian atas mulut gelas kimia." }, 
+    { id:3, text:"Klik/seret kertas penutup agar melengkung berkerut ke bawah membungkus leher/badan atas gelas kimia persis seperti contoh foto." }, 
+    { id:4, text:"Ambil benang kasur putih dari baki alat dan seret ke leher gelas kimia untuk mengikat penutup kertas." }, 
+    { id:5, text:"Benang melingkar rapi mengikat penutup kertas dan otomatis tersimpan." } 
+]; 
+
+const state = { 
+    tool: "petri", 
+    step: 1, 
+    rollProgress: 0, 
+    swabMade: false, 
+    squareCount: 2, 
+    longCount: 3 
+}; 
+
+function currentProcedures(){ 
+    if(state.tool === "petri") return petriProcedures; 
+    if(state.tool === "pipette") return pipetteProcedures; 
+    if(state.tool === "spreader") return spreaderProcedures; 
+    if(state.tool === "lidikapas") return lidikapasProcedures; 
+    return beakerProcedures; 
+} 
+
+const squarePaper = document.getElementById("squarePaper"); 
+const longPaper = document.getElementById("longPaper"); 
+const squareCounter = document.getElementById("squareCounter"); 
+const longCounter = document.getElementById("longCounter"); 
+const paperZone = document.getElementById("paperZone"); 
+const zoneLabel = document.getElementById("zoneLabel"); 
+const workTable = document.getElementById("workTable"); 
+const tablePaper = document.getElementById("tablePaper"); 
+const tablePaperLong = document.getElementById("tablePaperLong"); 
+
+const trayPetri = document.getElementById("trayPetri"); 
+const workPetri = document.getElementById("workPetri"); 
+const trayBeaker = document.getElementById("trayBeaker"); 
+const workBeaker = document.getElementById("workBeaker"); 
+const workBeakerPaperCap = document.getElementById("workBeakerPaperCap");
+const workBeakerString = document.getElementById("workBeakerString");
+
+const trayString = document.getElementById("trayString"); 
+const trayPipette = document.getElementById("trayPipette"); 
+const workPipette = document.getElementById("workPipette"); 
+const traySpreader = document.getElementById("traySpreader"); 
+const workSpreader = document.getElementById("workSpreader"); 
+const trayLidi = document.getElementById("trayLidi"); 
+const trayKapas = document.getElementById("trayKapas"); 
+const trayFinishedSwab = document.getElementById("trayFinishedSwab"); 
+const cottonSwabMaker = document.getElementById("cottonSwabMaker"); 
+const finishedCottonSwab = document.getElementById("finishedCottonSwab"); 
+const workLidikapas = document.getElementById("workLidikapas"); 
+
+const dragTop = document.getElementById("dragTop"); 
+const dragBottom = document.getElementById("dragBottom"); 
+const dragLeft = document.getElementById("dragLeft"); 
+const dragRight = document.getElementById("dragRight"); 
+const foldSiku = document.getElementById("foldSiku"); 
+const pocketBack = document.getElementById("pocketBack"); 
+const pocketOpening = document.getElementById("pocketOpening"); 
+const foldSamaKaki = document.getElementById("foldSamaKaki"); 
+const paperWrap = document.getElementById("paperWrap"); 
+const paperWrapSpreader = document.getElementById("paperWrapSpreader"); 
+const paperWrapLidikapas = document.getElementById("paperWrapLidikapas"); 
+const dragPaperWrap = document.getElementById("dragPaperWrap"); 
+
+const wrappedEmpty = document.getElementById("wrappedEmpty"); 
+const wrappedPetri = document.getElementById("wrappedPetri"); 
+const wrappedBeaker = document.getElementById("wrappedBeaker"); 
+const wrappedPipette = document.getElementById("wrappedPipette"); 
+const wrappedSpreader = document.getElementById("wrappedSpreader"); 
+const wrappedLidikapas = document.getElementById("wrappedLidikapas"); 
+
+const instruction = document.getElementById("instruction"); 
+const toastElement = document.getElementById("toast"); 
+const finishModal = document.getElementById("finishModal"); 
+const procedureList = document.getElementById("procedureList"); 
+
+function updateCounters(){ 
+    squareCounter.textContent = `Sisa: ${state.squareCount}`; 
+    longCounter.textContent = `Sisa: ${state.longCount}`; 
+    squarePaper.style.display = state.squareCount > 0 ? "block" : "none"; 
+    longPaper.style.display = state.longCount > 0 ? "block" : "none"; 
+} 
+
+function renderProcedures(){ 
+    const list = currentProcedures(); 
+    procedureList.innerHTML = list.map(p => ` 
+        <div class="step ${p.id === state.step ? "active" : ""} ${p.id < state.step ? "done" : ""}"> 
+            <div class="step-number">${p.id}</div> 
+            <div>${p.text}</div> 
+        </div> 
+    `).join(""); 
+} 
+
+function setStep(n){ 
+    const list = currentProcedures(); 
+    if(!list[n-1]) return; 
+    state.step = n; 
+    renderProcedures(); 
+    instruction.innerHTML = `<strong>Langkah ${n} / ${list.length}</strong> — ${list[n-1].text}`; 
+} 
+
+function resetLongPaperForBasket(){ 
+    tablePaperLong.style.width = "420px"; 
+    tablePaperLong.style.display = "none"; 
+    foldSiku.style.display = "none"; 
+    pocketBack.style.display = "none"; 
+    pocketOpening.style.display = "none"; 
+    foldSamaKaki.style.display = "none"; 
+} 
+
+function startPipetteProcedure(){ 
+    state.tool = "pipette"; 
+    state.step = 1; 
+    resetLongPaperForBasket(); 
+    renderProcedures(); 
+    zoneLabel.textContent = "LETAKKAN KERTAS PANJANG DI SINI"; 
+    instruction.innerHTML = `<strong>Langkah 1 / ${pipetteProcedures.length}</strong> — ${pipetteProcedures[0].text}`; 
+    paperZone.style.display = "block"; 
+} 
+
+function startSpreaderProcedure(){ 
+    state.tool = "spreader"; 
+    state.step = 1; 
+    resetLongPaperForBasket(); 
+    renderProcedures(); 
+    zoneLabel.textContent = "LETAKKAN KERTAS PANJANG DI SINI"; 
+    instruction.innerHTML = `<strong>Langkah 1 / ${spreaderProcedures.length}</strong> — ${spreaderProcedures[0].text}`; 
+    paperZone.style.display = "block"; 
+} 
+
+function startLidikapasProcedure(){ 
+    state.tool = "lidikapas"; 
+    state.step = 1; 
+    state.swabMade = false; 
+    trayFinishedSwab.style.display = "none"; 
+    resetLongPaperForBasket(); 
+    renderProcedures(); 
+    zoneLabel.textContent = "LETAKKAN BATANG LIDI DI SINI"; 
+    instruction.innerHTML = `<strong>Langkah 1 / ${lidikapasProcedures.length}</strong> — ${lidikapasProcedures[0].text}`; 
+    paperZone.style.display = "block"; 
+} 
+
+function startBeakerProcedure(){ 
+    state.tool = "beaker"; 
+    state.step = 1; 
+    renderProcedures(); 
+    instruction.innerHTML = `<strong>Langkah 1 / ${beakerProcedures.length}</strong> — ${beakerProcedures[0].text}`; 
+    paperZone.style.display = "block"; 
+    zoneLabel.textContent = "LETAKKAN GELAS KIMIA DI SINI"; 
+} 
+
+function toast(msg){ 
+    toastElement.textContent = msg; 
+    toastElement.classList.add("show"); 
+    setTimeout(() => toastElement.classList.remove("show"), 2100); 
+} 
+
+function sound(type){ 
+    try{ 
+        const ctx = new (window.AudioContext || window.webkitAudioContext)(); 
+        const osc = ctx.createOscillator(); 
+        const gain = ctx.createGain(); 
+        osc.connect(gain); gain.connect(ctx.destination); 
+        if(type === "click"){ osc.frequency.value = 500; gain.gain.setValueAtTime(.0001, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(.08, ctx.currentTime+.01); gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime+.08); osc.start(); osc.stop(ctx.currentTime+.09); } 
+        if(type === "snap"){ osc.frequency.value = 720; gain.gain.setValueAtTime(.0001, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(.13, ctx.currentTime+.015); gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime+.16); osc.start(); osc.stop(ctx.currentTime+.17); } 
+        if(type === "fold"){ osc.type = "triangle"; osc.frequency.setValueAtTime(220, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(120, ctx.currentTime+.18); gain.gain.setValueAtTime(.0001, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(.07, ctx.currentTime+.02); gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime+.2); osc.start(); osc.stop(ctx.currentTime+.21); } 
+    }catch(e){} 
+} 
+
+
+/* =========================================================
+   TOUCH-FIRST DRAG HELPERS
+   Menggunakan Pointer Events sehingga mouse, stylus, dan jari
+   memakai mesin drag yang sama.
+========================================================= */
+function addDragClass(el, on){
+    if(el) el.classList.toggle("is-touch-dragging", !!on);
+}
+function clamp(v,min,max){ return Math.max(min,Math.min(max,v)); }
+function pointerPos(e){ return {x:e.clientX, y:e.clientY}; }
+function fitLongPaperWidth(progress){
+    const maxW = Math.min(420, Math.max(260, workTable.getBoundingClientRect().width * .76));
+    return Math.max(110, maxW - progress * (maxW - 110) / 100);
+}
+
+/* --- DRAG KERTAS KOTAK (PETRI & BEAKER) --- */ 
+let isDraggingSquare = false, sqOx = 0, sqOy = 0; 
+squarePaper.addEventListener("pointerdown", e => { 
+    if(!((state.tool === "petri" && state.step === 1) || (state.tool === "beaker" && state.step === 2)) || state.squareCount <= 0) return; 
+    isDraggingSquare = true; squarePaper.setPointerCapture(e.pointerId); addDragClass(squarePaper,true); 
+    const r = squarePaper.getBoundingClientRect(); sqOx = e.clientX - r.left; sqOy = e.clientY - r.top; 
+    squarePaper.style.position = "fixed"; squarePaper.style.zIndex = "900"; squarePaper.style.transform = "none"; 
+    sound("click"); e.preventDefault(); 
+}); 
+squarePaper.addEventListener("pointermove", e => { 
+    if(!isDraggingSquare) return; 
+    squarePaper.style.left = (e.clientX - sqOx) + "px"; squarePaper.style.top = (e.clientY - sqOy) + "px"; 
+
+    let targetArea = (state.tool === "petri") ? paperZone : workBeaker;
+    const r = squarePaper.getBoundingClientRect(); const z = targetArea.getBoundingClientRect(); 
+    const cx = r.left + r.width/2, cy = r.top + r.height/2; 
+
+    if(state.tool === "petri") {
+        paperZone.classList.toggle("active", cx > z.left-60 && cx < z.right+60 && cy > z.top-60 && cy < z.bottom+60);
+    } else {
+        workBeaker.classList.toggle("active-beaker", cx > z.left-60 && cx < z.right+60 && cy > z.top-60 && cy < z.bottom+60);
+    }
+}); 
+squarePaper.addEventListener("pointerup", e => { 
+    if(!isDraggingSquare) return; isDraggingSquare = false; 
+    try{ squarePaper.releasePointerCapture(e.pointerId); }catch(err){} 
+
+    let isMatch = false;
+    if(state.tool === "petri"){
+        const r = squarePaper.getBoundingClientRect(); const z = paperZone.getBoundingClientRect(); 
+        const cx = r.left + r.width/2, cy = r.top + r.height/2; 
+        isMatch = (cx > z.left-80 && cx < z.right+80 && cy > z.top-80 && cy < z.bottom+80);
+        paperZone.classList.remove("active");
+    } else if(state.tool === "beaker"){
+        const r = squarePaper.getBoundingClientRect(); const b = workBeaker.getBoundingClientRect(); 
+        const wt = workTable.getBoundingClientRect();
+        const cx = r.left + r.width/2, cy = r.top + r.height/2; 
+        isMatch = (cx > b.left-150 && cx < b.right+150 && cy > b.top-150 && cy < b.bottom+150) ||
+                  (cx > wt.left && cx < wt.right && cy > wt.top && cy < wt.bottom);
+        workBeaker.classList.remove("active-beaker");
+    }
+
+    if(isMatch){ 
+        state.squareCount--; 
+        updateCounters(); 
+        squarePaper.style.position = ""; squarePaper.style.left = ""; squarePaper.style.top = ""; squarePaper.style.zIndex = ""; squarePaper.style.transform = "rotate(-5deg)"; 
+
+        if(state.tool === "petri"){ 
+            tablePaper.style.display = "block"; paperZone.style.display = "none"; 
+            sound("snap"); toast("✅ Kertas dibentangkan!"); setStep(2); 
+        } else if(state.tool === "beaker"){ 
+            sound("snap"); toast("✅ Kertas kotak diletakkan di atas gelas kimia! Klik kertas penutup untuk melipatnya melengkung ke bawah seperti foto referensi."); 
+            workBeakerPaperCap.style.display = "block";
+            setStep(3); 
+        } 
+    } else { 
+        squarePaper.style.position = ""; squarePaper.style.left = ""; squarePaper.style.top = ""; squarePaper.style.zIndex = ""; squarePaper.style.transform = "rotate(-5deg)"; 
+    } 
+}); 
+
+/* --- DRAG CAWAN PETRI --- */ 
+let isDraggingPetri = false, petOx = 0, petOy = 0; 
+trayPetri.addEventListener("pointerdown", e => { 
+    if(state.step !== 2 || state.tool !== "petri") return; 
+    isDraggingPetri = true; trayPetri.setPointerCapture(e.pointerId); addDragClass(trayPetri,true); 
+    const r = trayPetri.getBoundingClientRect(); petOx = e.clientX - r.left; petOy = e.clientY - r.top; 
+    trayPetri.style.position = "fixed"; trayPetri.style.zIndex = "900"; sound("click"); e.preventDefault(); 
+}); 
+trayPetri.addEventListener("pointermove", e => { 
+    if(!isDraggingPetri) return; 
+    trayPetri.style.left = (e.clientX - petOx) + "px"; trayPetri.style.top = (e.clientY - petOy) + "px"; 
+}); 
+trayPetri.addEventListener("pointerup", e => { 
+    if(!isDraggingPetri) return; isDraggingPetri = false; 
+    try{ trayPetri.releasePointerCapture(e.pointerId); }catch(err){} 
+    const r = trayPetri.getBoundingClientRect(); const p = tablePaper.getBoundingClientRect(); 
+    if(Math.hypot((r.left+r.width/2) - (p.left+p.width/2), (r.top+r.height/2) - (p.top+p.height/2)) < 80){ 
+        trayPetri.style.display = "none"; workPetri.style.display = "block"; 
+        sound("snap"); toast("✅ Cawan tepat di tengah!"); 
+        setTimeout(() => { setStep(3); tablePaper.classList.add("top-ready"); }, 300); 
+    } else { 
+        trayPetri.style.position = "absolute"; trayPetri.style.left = "50%"; trayPetri.style.top = "34%"; trayPetri.style.transform = "translate(-50%,-50%)"; 
+    } 
+}); 
+
+/* --- DRAG GELAS KIMIA --- */ 
+let isDraggingBeaker = false, bOx = 0, bOy = 0; 
+trayBeaker.addEventListener("pointerdown", e => { 
+    if(state.step !== 1 || state.tool !== "beaker") return; 
+    isDraggingBeaker = true; trayBeaker.setPointerCapture(e.pointerId); addDragClass(trayBeaker,true); 
+    const r = trayBeaker.getBoundingClientRect(); bOx = e.clientX - r.left; bOy = e.clientY - r.top; 
+    trayBeaker.style.position = "fixed"; trayBeaker.style.zIndex = "900"; sound("click"); e.preventDefault(); 
+}); 
+trayBeaker.addEventListener("pointermove", e => { 
+    if(!isDraggingBeaker) return; 
+    trayBeaker.style.left = (e.clientX - bOx) + "px"; trayBeaker.style.top = (e.clientY - bOy) + "px"; 
+    const r = trayBeaker.getBoundingClientRect(); const z = paperZone.getBoundingClientRect(); 
+    const cx = r.left + r.width/2, cy = r.top + r.height/2; 
+    paperZone.classList.toggle("active", cx > z.left-100 && cx < z.right+100 && cy > z.top-100 && cy < z.bottom+100); 
+}); 
+trayBeaker.addEventListener("pointerup", e => {      
+    if(!isDraggingBeaker) return; isDraggingBeaker = false;      
+    try{ trayBeaker.releasePointerCapture(e.pointerId); }catch(err){}      
+    const r = trayBeaker.getBoundingClientRect(); const wt = workTable.getBoundingClientRect();      
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;      
+    paperZone.classList.remove("active");      
+
+    if(cx > wt.left && cx < wt.right && cy > wt.top && cy < wt.bottom){      
+        trayBeaker.style.display = "none";      
+        workBeaker.style.display = "block";      
+        workBeaker.style.position = "absolute";
+        workBeaker.style.left = "50%";
+        workBeaker.style.top = "50%";
+        workBeaker.style.transform = "translate(-50%,-50%)";
+        workBeaker.style.zIndex = "15";
+
+        zoneLabel.textContent = "LETAKKAN KERTAS KOTAK DI ATAS GELAS";      
+        sound("snap"); toast("✅ Gelas kimia siap di meja kerja! Ambil kertas kotak dari keranjang.");      
+        setStep(2);      
+    } else {      
+        trayBeaker.style.position = "absolute"; trayBeaker.style.left = "14px"; trayBeaker.style.top = "50px";      
+    }      
+});
+
+/* --- DRAG BENANG KASUR PUTIH --- */ 
+let isDraggingString = false, strOx = 0, strOy = 0; 
+trayString.addEventListener("pointerdown", e => { 
+    if(state.step !== 4 || state.tool !== "beaker") return; 
+    isDraggingString = true; trayString.setPointerCapture(e.pointerId); addDragClass(trayString,true); 
+    const r = trayString.getBoundingClientRect(); strOx = e.clientX - r.left; strOy = e.clientY - r.top; 
+    trayString.style.position = "fixed"; trayString.style.zIndex = "900"; sound("click"); e.preventDefault(); 
+}); 
+trayString.addEventListener("pointermove", e => { 
+    if(!isDraggingString) return; 
+    trayString.style.left = (e.clientX - strOx) + "px"; trayString.style.top = (e.clientY - strOy) + "px"; 
+}); 
+trayString.addEventListener("pointerup", e => { 
+    if(!isDraggingString) return; isDraggingString = false; 
+    try{ trayString.releasePointerCapture(e.pointerId); }catch(err){} 
+    const r = trayString.getBoundingClientRect(); const b = workBeaker.getBoundingClientRect(); 
+    if(Math.hypot((r.left+r.width/2) - (b.left+b.width/2), (r.top+r.height/2) - (b.top+b.height/2)) < 90){ 
+        trayString.style.display = "none"; 
+        workBeakerString.style.display = "block"; 
+        sound("fold"); toast("✨ Benang kasur melingkar rapi mengikat penutup kertas!"); 
+        setStep(5); 
+
+        setTimeout(() => {
+            workBeaker.style.opacity = "0"; 
+            sound("snap"); 
+            setTimeout(() => { 
+                workBeaker.style.display = "none"; 
+                workBeaker.style.opacity = "1"; 
+                workBeakerPaperCap.style.display = "none"; 
+                workBeakerString.style.display = "none"; 
+                wrappedBeaker.style.display = "block"; 
+                sound("snap"); 
+
+                document.getElementById("modalTitle").textContent = "Semua Sempurna & Selesai!"; 
+                document.getElementById("modalDesc").innerHTML =  
+                    "✅ Cawan Petri terbungkus rapat.<br>" +  
+                    "✅ Pipet Ukur terbungkus silinder lurus.<br>" +  
+                    "✅ Batang Penyebar terbungkus dengan kepala segitiga.<br>" +  
+                    "✅ Lidi Kapas terbungkus rapi!<br>" +  
+                    "✅ Gelas Kimia tertutup rapat dengan kertas melengkung berkerut ke bawah (persis seperti foto referensi) dan terikat benang kasur!<br><br>" +  
+                    "Semua alat siap untuk sterilisasi autoklaf mikrobiologi!"; 
+                finishModal.classList.add("show"); 
+            }, 600);
+        }, 800);
+
+    } else { 
+        trayString.style.position = "absolute"; trayString.style.right = "14px"; trayString.style.top = "50px"; 
+    } 
+}); 
+
+dragTop.addEventListener("pointerdown", () => { 
+    if(state.tool === "petri" && state.step === 3){ 
+        tablePaper.classList.add("top-done"); tablePaper.classList.remove("top-ready"); sound("fold"); 
+        setTimeout(() => { setStep(4); tablePaper.classList.add("bottom-ready"); }, 350); 
+    } 
+}); 
+dragBottom.addEventListener("pointerdown", () => { 
+    if(state.tool === "petri" && state.step === 4){ tablePaper.classList.add("bottom-done"); tablePaper.classList.remove("bottom-ready"); sound("fold"); setTimeout(() => { setStep(5); tablePaper.classList.add("left-ready"); }, 350); } 
+}); 
+dragLeft.addEventListener("pointerdown", () => { 
+    if(state.tool === "petri" && state.step === 5){ tablePaper.classList.add("left-done"); tablePaper.classList.remove("left-ready"); sound("fold"); setTimeout(() => { setStep(6); tablePaper.classList.add("right-ready"); }, 350); } 
+}); 
+dragRight.addEventListener("pointerdown", () => { 
+    if(state.tool === "petri" && state.step === 6){ tablePaper.classList.add("right-done"); tablePaper.classList.remove("right-ready"); sound("fold"); setStep(7); } 
+}); 
+
+tablePaper.addEventListener("click", () => { 
+    if(state.tool === "petri" && state.step === 7){ 
+        tablePaper.classList.add("left-back", "right-back"); sound("fold"); 
+        setTimeout(() => { 
+            workPetri.style.opacity = "0"; tablePaper.classList.add("full-flip"); sound("snap"); 
+            setTimeout(() => { 
+                tablePaper.style.display = "none"; tablePaper.classList.remove("top-done", "bottom-done", "left-done", "right-done", "left-back", "right-back", "full-flip");
+                workPetri.style.opacity = "1"; workPetri.style.display = "none";
+                wrappedEmpty.style.display = "none"; wrappedPetri.style.display = "block"; 
+                sound("snap"); startPipetteProcedure(); 
+            }, 800); 
+        }, 500); 
+    } 
+}); 
+
+/* KLIK ATAU TARIK KERTAS PENUTUP GELAS KIMIA AGAR MELENGKUNG BERKERUT PERSIS SEPERTI FOTO */
+workBeakerPaperCap.addEventListener("click", () => {
+    if(state.tool === "beaker" && state.step === 3){
+        workBeakerPaperCap.classList.add("wrapped-down");
+        sound("fold");
+        toast("✅ Kertas penutup melengkung berkerut ke bawah membungkus leher gelas kimia persis seperti foto referensi! Ambil benang kasur.");
+        setStep(4);
+    }
+});
+
+/* --- DRAG KERTAS PANJANG --- */ 
+let isDraggingLong = false, longOx = 0, longOy = 0; 
+longPaper.addEventListener("pointerdown", e => { 
+    if((state.tool !== "pipette" && state.tool !== "spreader" && state.tool !== "lidikapas") || (state.tool === "lidikapas" && state.step !== 3)) return; 
+    if(state.tool === "pipette" && state.step !== 1) return; 
+    if(state.tool === "spreader" && state.step !== 1) return; 
+    if(state.longCount <= 0) return; 
+
+    isDraggingLong = true; longPaper.setPointerCapture(e.pointerId); addDragClass(longPaper,true); 
+    const r = longPaper.getBoundingClientRect(); longOx = e.clientX - r.left; longOy = e.clientY - r.top; 
+    longPaper.style.position = "fixed"; longPaper.style.zIndex = "900"; longPaper.style.transform = "none"; 
+    sound("click"); e.preventDefault(); 
+}); 
+
+longPaper.addEventListener("pointermove", e => { 
+    if(!isDraggingLong) return; 
+    longPaper.style.left = (e.clientX - longOx) + "px"; longPaper.style.top = (e.clientY - longOy) + "px"; 
+    const r = longPaper.getBoundingClientRect(); const z = paperZone.getBoundingClientRect(); 
+    const cx = r.left + r.width/2, cy = r.top + r.height/2; 
+    paperZone.classList.toggle("active", cx > z.left-60 && cx < z.right+60 && cy > z.top-60 && cy < z.bottom+60); 
+}); 
+
+longPaper.addEventListener("pointerup", e => { 
+    if(!isDraggingLong) return; isDraggingLong = false; 
+    try{ longPaper.releasePointerCapture(e.pointerId); }catch(err){} 
+    const r = longPaper.getBoundingClientRect(); const z = paperZone.getBoundingClientRect(); 
+    const cx = r.left + r.width/2, cy = r.top + r.height/2; 
+    paperZone.classList.remove("active"); 
+
+    longPaper.style.position = ""; 
+    longPaper.style.right = "5px"; 
+    longPaper.style.bottom = "2px"; 
+    longPaper.style.transform = "rotate(5deg)"; 
+    longPaper.style.zIndex = ""; 
+    longPaper.style.left = ""; 
+    longPaper.style.top = ""; 
+
+    if(cx > z.left-60 && cx < z.right+60 && cy > z.top-60 && cy < z.bottom+60){ 
+        state.longCount--; 
+        updateCounters(); 
+        tablePaperLong.style.display = "block"; 
+        paperZone.style.display = "none"; 
+        sound("snap"); 
+        toast("✅ Kertas panjang dibentangkan."); 
+        setStep(state.tool === "lidikapas" ? 4 : 2); 
+    } 
+}); 
+
+let lidiFoldStep = 0; 
+tablePaperLong.addEventListener("click", () => { 
+    if(state.tool === "lidikapas"){ 
+        if(state.step === 4){ 
+            if(lidiFoldStep === 0){ 
+                foldSiku.style.display = "block"; 
+                sound("fold"); 
+                toast("✅ Lipat segitiga siku-siku."); 
+                lidiFoldStep = 1; 
+            } else if(lidiFoldStep === 1){ 
+                pocketBack.style.display = "block"; 
+                pocketOpening.style.display = "block"; 
+                foldSamaKaki.style.display = "block"; 
+                sound("fold"); 
+                toast("✅ Kantong siap! Ambil lidi kapas dari baki alat."); 
+                setStep(5); 
+                lidiFoldStep = 0; 
+            } 
+        } 
+    } else { 
+        if(state.step === 2){ 
+            foldSiku.style.display = "block"; sound("fold"); toast("✅ Lipat segitiga siku-siku."); setStep(3); 
+        } else if(state.step === 3){ 
+            pocketBack.style.display = "block"; pocketOpening.style.display = "block"; foldSamaKaki.style.display = "block"; 
+            sound("fold"); toast("✅ Kantong siap! Seret alat dari baki."); setStep(4); 
+        } 
+    } 
+}); 
+
+/* --- DRAG PIPET & PENYEBAR --- */ 
+let isDraggingTool = false, toolOx = 0, toolOy = 0; 
+trayPipette.addEventListener("pointerdown", e => { 
+    if(state.tool !== "pipette" || state.step !== 4) return; 
+    isDraggingTool = true; trayPipette.setPointerCapture(e.pointerId); addDragClass(trayPipette,true); 
+    const r = trayPipette.getBoundingClientRect(); toolOx = e.clientX - r.left; toolOy = e.clientY - r.top; 
+    trayPipette.style.position = "fixed"; trayPipette.style.zIndex = "1000"; sound("click"); e.preventDefault(); 
+}); 
+trayPipette.addEventListener("pointermove", e => { if(isDraggingTool){ trayPipette.style.left = (e.clientX - toolOx) + "px"; trayPipette.style.top = (e.clientY - toolOy) + "px"; } }); 
+trayPipette.addEventListener("pointerup", e => { 
+    if(!isDraggingTool) return; isDraggingTool = false; 
+    try{ trayPipette.releasePointerCapture(e.pointerId); }catch(err){} 
+    const r = trayPipette.getBoundingClientRect(); const p = tablePaperLong.getBoundingClientRect(); 
+    if(r.left < p.left + 220){ 
+        trayPipette.style.display = "none"; workPipette.style.display = "block"; dragPaperWrap.style.display = "block"; 
+        sound("snap"); toast("🎯 Masuk kantong! Seret kertas ke kanan."); setStep(5); 
+    } else { 
+        trayPipette.style.position = "absolute"; trayPipette.style.left = "14px"; trayPipette.style.top = "125px"; 
+    } 
+}); 
+
+traySpreader.addEventListener("pointerdown", e => { 
+    if(state.tool !== "spreader" || state.step !== 4) return; 
+    isDraggingTool = true; traySpreader.setPointerCapture(e.pointerId); addDragClass(traySpreader,true); 
+    const r = traySpreader.getBoundingClientRect(); toolOx = e.clientX - r.left; toolOy = e.clientY - r.top; 
+    traySpreader.style.position = "fixed"; traySpreader.style.zIndex = "1000"; sound("click"); e.preventDefault(); 
+}); 
+traySpreader.addEventListener("pointermove", e => { if(isDraggingTool){ traySpreader.style.left = (e.clientX - toolOx) + "px"; traySpreader.style.top = (e.clientY - toolOy) + "px"; } }); 
+traySpreader.addEventListener("pointerup", e => { 
+    if(!isDraggingTool) return; isDraggingTool = false; 
+    try{ traySpreader.releasePointerCapture(e.pointerId); }catch(err){} 
+    const r = traySpreader.getBoundingClientRect(); const p = tablePaperLong.getBoundingClientRect(); 
+    if(r.left < p.left + 220){ 
+        traySpreader.style.display = "none"; workSpreader.style.display = "block"; dragPaperWrap.style.display = "block"; 
+        sound("snap"); toast("🎯 Masuk kantong! Seret kertas ke kanan."); setStep(5); 
+    } else { 
+        traySpreader.style.position = "absolute"; traySpreader.style.right = "14px"; traySpreader.style.top = "125px"; 
+    } 
+}); 
+
+/* --- TAHAP MERAKIT LIDI & KAPAS --- */ 
+let isDraggingLidi = false, lidiOx = 0, lidiOy = 0; 
+trayLidi.addEventListener("pointerdown", e => { 
+    if(state.tool !== "lidikapas" || state.step !== 1) return; 
+    isDraggingLidi = true; trayLidi.setPointerCapture(e.pointerId); addDragClass(trayLidi,true); 
+    const r = trayLidi.getBoundingClientRect(); lidiOx = e.clientX - r.left; lidiOy = e.clientY - r.top; 
+    trayLidi.style.position = "fixed"; trayLidi.style.zIndex = "1000"; sound("click"); e.preventDefault(); 
+}); 
+trayLidi.addEventListener("pointermove", e => { 
+    if(!isDraggingLidi) return; 
+    trayLidi.style.left = (e.clientX - lidiOx) + "px"; 
+    trayLidi.style.top = (e.clientY - lidiOy) + "px"; 
+    const r = trayLidi.getBoundingClientRect(); const wt = workTable.getBoundingClientRect(); 
+    const cx = r.left + r.width/2, cy = r.top + r.height/2; 
+    paperZone.classList.toggle("active", cx > wt.left && cx < wt.right && cy > wt.top && cy < wt.bottom); 
+}); 
+trayLidi.addEventListener("pointerup", e => { 
+    if(!isDraggingLidi) return; isDraggingLidi = false; 
+    try{ trayLidi.releasePointerCapture(e.pointerId); }catch(err){} 
+    const r = trayLidi.getBoundingClientRect(); const wt = workTable.getBoundingClientRect(); 
+    const cx = r.left + r.width/2, cy = r.top + r.height/2; 
+    paperZone.classList.remove("active"); 
+
+    if(cx > wt.left && cx < wt.right && cy > wt.top && cy < wt.bottom){ 
+        trayLidi.style.display = "none"; 
+        paperZone.style.display = "none"; 
+        cottonSwabMaker.style.display = "flex"; 
+        sound("snap"); toast("✅ Batang lidi di meja. Sekarang ambil kapas dari baki!"); 
+        setStep(2); 
+    } else { 
+        trayLidi.style.position = "absolute"; trayLidi.style.left = ""; trayLidi.style.top = ""; 
+    } 
+}); 
+
+let isDraggingKapas = false, kapasOx = 0, kapasOy = 0; 
+trayKapas.addEventListener("pointerdown", e => { 
+    if(state.tool !== "lidikapas" || state.step !== 2) return; 
+    isDraggingKapas = true; trayKapas.setPointerCapture(e.pointerId); addDragClass(trayKapas,true); 
+    const r = trayKapas.getBoundingClientRect(); kapasOx = e.clientX - r.left; kapasOy = e.clientY - r.top; 
+    trayKapas.style.position = "fixed"; trayKapas.style.zIndex = "1500"; sound("click"); e.preventDefault(); 
+}); 
+trayKapas.addEventListener("pointermove", e => { 
+    if(!isDraggingKapas) return; 
+    trayKapas.style.left = (e.clientX - kapasOx) + "px"; 
+    trayKapas.style.top = (e.clientY - kapasOy) + "px"; 
+}); 
+trayKapas.addEventListener("pointerup", e => { 
+    if(!isDraggingKapas) return; isDraggingKapas = false; 
+    try{ trayKapas.releasePointerCapture(e.pointerId); }catch(err){} 
+    const r = trayKapas.getBoundingClientRect(); const maker = cottonSwabMaker.getBoundingClientRect(); 
+    const cx = r.left + r.width/2, cy = r.top + r.height/2; 
+
+    if(cx > maker.left-60 && cx < maker.right+60 && cy > maker.top-60 && cy < maker.bottom+60){ 
+        trayKapas.style.transition = "all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)"; 
+        trayKapas.style.position = "fixed"; 
+        trayKapas.style.left = (maker.left + maker.width/2 - 60) + "px"; 
+        trayKapas.style.top = (maker.top + maker.height/2 - 12) + "px"; 
+        trayKapas.style.transform = "scale(0.35) rotate(360deg)"; 
+        trayKapas.style.opacity = "0.8"; 
+
+        sound("fold"); 
+        toast("🌀 Kapas diputar, dipilin, dan dipadatkan menyatu dengan lidi..."); 
+
+        setTimeout(() => { 
+            trayKapas.style.display = "none"; 
+            trayKapas.style.transition = ""; 
+            trayKapas.style.transform = ""; 
+            trayKapas.style.opacity = ""; 
+            cottonSwabMaker.style.display = "none"; 
+
+            trayFinishedSwab.style.display = "flex"; 
+            state.swabMade = true; 
+            sound("snap"); 
+            toast("✨ Lidi kapas jadi otomatis tersimpan di Baki Alat!"); 
+            paperZone.style.display = "block"; 
+            zoneLabel.textContent = "LETAKKAN KERTAS PANJANG DI SINI"; 
+            setStep(3); 
+        }, 650); 
+    } else { 
+        trayKapas.style.position = "absolute"; trayKapas.style.left = ""; trayKapas.style.top = ""; 
+    } 
+}); 
+
+let isDraggingSwabFromTray = false, swabTOx = 0, swabTOy = 0; 
+trayFinishedSwab.addEventListener("pointerdown", e => { 
+    if(state.tool !== "lidikapas" || state.step !== 5) return; 
+    isDraggingSwabFromTray = true; trayFinishedSwab.setPointerCapture(e.pointerId); addDragClass(trayFinishedSwab,true); 
+    const r = trayFinishedSwab.getBoundingClientRect(); swabTOx = e.clientX - r.left; swabTOy = e.clientY - r.top; 
+    trayFinishedSwab.style.position = "fixed"; trayFinishedSwab.style.zIndex = "2000"; sound("click"); e.preventDefault(); 
+}); 
+trayFinishedSwab.addEventListener("pointermove", e => { 
+    if(!isDraggingSwabFromTray) return; 
+    trayFinishedSwab.style.left = (e.clientX - swabTOx) + "px"; 
+    trayFinishedSwab.style.top = (e.clientY - swabTOy) + "px"; 
+}); 
+trayFinishedSwab.addEventListener("pointerup", e => { 
+    if(!isDraggingSwabFromTray) return; isDraggingSwabFromTray = false; 
+    try{ trayFinishedSwab.releasePointerCapture(e.pointerId); }catch(err){} 
+    const r = trayFinishedSwab.getBoundingClientRect(); const p = tablePaperLong.getBoundingClientRect(); 
+    if(r.left < p.left + 220){ 
+        trayFinishedSwab.style.display = "none"; 
+        workLidikapas.style.display = "block"; 
+        dragPaperWrap.style.display = "block"; 
+        sound("snap"); toast("🎯 Masuk kantong! Seret kertas ke kanan."); setStep(6); 
+    } else { 
+        trayFinishedSwab.style.position = "absolute"; 
+        trayFinishedSwab.style.left = "50%"; 
+        trayFinishedSwab.style.top = "168px"; 
+        trayFinishedSwab.style.transform = "translateX(-50%) rotate(-3deg)"; 
+    } 
+}); 
+
+/* --- LILIT KERTAS (PULL TO WRAP) --- */ 
+let isDraggingWrap = false, startWrapX = 0; 
+dragPaperWrap.addEventListener("pointerdown", e => { 
+    if(state.step !== 5 && state.step !== 6) return; 
+    isDraggingWrap = true; startWrapX = e.clientX; dragPaperWrap.setPointerCapture(e.pointerId); addDragClass(dragPaperWrap,true); sound("click"); 
+}); 
+dragPaperWrap.addEventListener("pointermove", e => { 
+    if(!isDraggingWrap) return; 
+    let delta = e.clientX - startWrapX; 
+    if(delta > 0){ 
+        let p = Math.min(100, delta * 0.45); state.rollProgress = p; 
+        tablePaperLong.style.width = `${fitLongPaperWidth(p)}px`; 
+        if(state.tool === "pipette"){ paperWrap.style.display = "block"; paperWrap.style.width = `${100 + p * 2.6}px`; } 
+        else if(state.tool === "spreader"){ paperWrapSpreader.style.display = "block"; paperWrapSpreader.style.width = `${100 + p * 2.6}px`; } 
+        else { paperWrapLidikapas.style.display = "block"; paperWrapLidikapas.style.width = `${100 + p * 2.6}px`; } 
+    } 
+}); 
+dragPaperWrap.addEventListener("pointerup", e => { 
+    if(!isDraggingWrap) return; isDraggingWrap = false; 
+    try{ dragPaperWrap.releasePointerCapture(e.pointerId); }catch(err){} 
+    if(state.rollProgress >= 50){ 
+        dragPaperWrap.style.display = "none"; tablePaperLong.style.display = "none"; 
+        if(state.tool === "pipette") paperWrap.style.width = `${Math.min(360, Math.max(100, tablePaperLong.getBoundingClientRect().width))}px`; 
+        else if(state.tool === "spreader") paperWrapSpreader.style.width = `${Math.min(360, Math.max(100, tablePaperLong.getBoundingClientRect().width))}px`; 
+        else paperWrapLidikapas.style.width = `${Math.min(360, Math.max(100, tablePaperLong.getBoundingClientRect().width))}px`; 
+
+        sound("fold"); toast("🎉 Kertas melilit rapat! Masuk ke Baki Terbungkus..."); 
+
+        setTimeout(() => { 
+            if(state.tool === "pipette"){ 
+                workPipette.style.opacity = "0"; paperWrap.style.opacity = "0"; 
+            } else if(state.tool === "spreader"){ 
+                workSpreader.style.opacity = "0"; paperWrapSpreader.style.opacity = "0"; 
+            } else { 
+                workLidikapas.style.opacity = "0"; paperWrapLidikapas.style.opacity = "0"; 
+            } 
+            sound("snap"); 
+
+            setTimeout(() => { 
+                if(state.tool === "pipette"){ 
+                    workPipette.style.display = "none"; paperWrap.style.display = "none"; wrappedPipette.style.display = "block"; 
+                    sound("snap"); startSpreaderProcedure(); 
+                } else if(state.tool === "spreader"){ 
+                    workSpreader.style.display = "none"; paperWrapSpreader.style.display = "none"; wrappedSpreader.style.display = "block"; 
+                    sound("snap"); startLidikapasProcedure(); 
+                } else { 
+                    workLidikapas.style.display = "none"; paperWrapLidikapas.style.display = "none"; wrappedLidikapas.style.display = "block"; 
+                    sound("snap"); startBeakerProcedure(); 
+                } 
+            }, 600); 
+        }, 400); 
+    } else { 
+        toast("Seret lebih jauh ke kanan."); 
+    } 
+}); 
+
+document.getElementById("closeModal").addEventListener("click", () => finishModal.classList.remove("show")); 
+document.getElementById("resetBtn").addEventListener("click", () => location.reload()); 
+
+updateCounters(); 
+renderProcedures(); 
+setStep(1); 
+</script> 
+
+</body> 
+</html>
